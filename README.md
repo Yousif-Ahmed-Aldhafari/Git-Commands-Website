@@ -58,10 +58,44 @@ That is all. There is no install step and no build step.
 .
 |-- index.html       # Main page markup + guide data + app logic
 |-- styles.css       # Visual design, responsive rules, print styles
+|-- robots.txt       # Search crawler allow rules
+|-- sitemap.xml      # Sitemap for search engines
+|-- .github/workflows/deploy-pages.yml  # GitHub Pages deployment workflow
 |-- README.md        # Project overview and usage documentation
 |-- CONTRIBUTING.md  # Contribution guide
 `-- LICENSE          # MIT license
 ```
+
+## Deploy Online with GitHub Pages
+
+Expected public URL:
+
+`https://yousif-ahmed-aldhafari.github.io/Git-Commands-Website/`
+
+Enable deployment:
+
+1. Go to your repository **Settings**.
+2. Open **Pages**.
+3. Under **Build and deployment**, choose **GitHub Actions**.
+4. Push to `main`.
+5. Wait for the `Deploy to GitHub Pages` workflow to finish.
+
+SEO and discoverability files/config added:
+
+- `robots.txt`
+- `sitemap.xml`
+- SEO meta tags in `index.html`
+- Open Graph and Twitter/X sharing tags in `index.html`
+- JSON-LD structured data in `index.html`
+
+Search engine indexing note:
+
+- After publishing, the site may take some time to appear in Google/Bing and other search results.
+
+Asset TODO notes:
+
+- Favicon files are not included yet; add favicon assets and update the TODO block in `index.html`.
+- A social preview image (`social-preview.png`) is not included yet; add it to improve share cards.
 
 ## Contributing
 

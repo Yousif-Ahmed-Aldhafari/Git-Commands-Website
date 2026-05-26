@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git Commands Reference Guide</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f9fafb;
+      --text: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --line-strong: #d1d5db;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --code-bg: #0f172a;
+      --code-text: #e5e7eb;
+      --shadow: 0 14px 34px rgba(17, 24, 39, 0.08);
+      --radius: 18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --surface: #111827;
+      --surface-soft: #182033;
+      --text: #f9fafb;
+      --muted: #a7b0c2;
+      --line: #283247;
+      --line-strong: #3b465c;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.12);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+      --red: #fb7185;
+      --red-soft: rgba(251, 113, 133, 0.13);
+      --code-bg: #020617;
+      --code-text: #e5e7eb;
+      --shadow: 0 16px 42px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    .page {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 28px;
+      width: min(1480px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 28px 0;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 28px;
+      height: calc(100vh - 56px);
+      overflow: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: white;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .brand h2 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .side-note {
+      margin: 16px 0;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+
+    kbd {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text);
+      background: white;
+      border: 1px solid var(--line-strong);
+      border-bottom-width: 2px;
+      border-radius: 7px;
+      padding: 1px 7px;
+    }
+
+    .sidebar-title {
+      margin: 18px 0 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .toc {
+      display: grid;
+      gap: 4px;
+    }
+
+    .toc a {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: #374151;
+      text-decoration: none;
+      padding: 9px 10px;
+      border-radius: 11px;
+      font-size: 0.92rem;
+      transition: 0.18s ease;
+    }
+
+    .toc a:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .toc .count {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 34px;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 900px;
+      font-size: clamp(2.15rem, 4.6vw, 4rem);
+      line-height: 1.02;
+      letter-spacing: -0.055em;
+    }
+
+    .lead {
+      max-width: 860px;
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.55rem;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search {
+      width: 100%;
+      height: 52px;
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      background: white;
+      color: var(--text);
+      padding: 0 16px 0 44px;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.18s ease;
+    }
+
+    .search:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    .button {
+      height: 52px;
+      border: 0;
+      border-radius: 16px;
+      background: var(--text);
+      color: white;
+      padding: 0 18px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      background: #000;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-tags span {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      font-size: 0.82rem;
+    }
+
+    .content {
+      display: grid;
+      gap: 18px;
+    }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .section-header {
+      padding: 24px 26px 6px;
+    }
+
+    .section-label {
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      margin: 6px 0 0;
+      font-size: 1.45rem;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+
+    .section-desc {
+      max-width: 900px;
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(315px, 1fr));
+      gap: 14px;
+      padding: 18px 26px 26px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: white;
+      padding: 16px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+
+    .card:hover {
+      border-color: #bfdbfe;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+
+    .beginner, .safe {
+      color: var(--green);
+      background: var(--green-soft);
+      border-color: #bbf7d0;
+    }
+
+    .intermediate {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+    }
+
+    .advanced {
+      color: #7c3aed;
+      background: #f5f3ff;
+      border-color: #ddd6fe;
+    }
+
+    .caution {
+      color: var(--amber);
+      background: var(--amber-soft);
+      border-color: #fde68a;
+    }
+
+    .destructive {
+      color: var(--red);
+      background: var(--red-soft);
+      border-color: #fecaca;
+    }
+
+    .command-wrap {
+      position: relative;
+    }
+
+    pre.command {
+      margin: 0;
+      min-height: 52px;
+      overflow: auto;
+      border-radius: 15px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 16px 64px 16px 16px;
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    pre.command code {
+      font-family: inherit;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .copy-btn.copied {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .detail {
+      display: grid;
+      gap: 4px;
+    }
+
+    .detail strong {
+      font-size: 0.75rem;
+      color: #374151;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .detail p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .detail .example {
+      font-family: var(--mono);
+      color: var(--text);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 8px 10px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+
+    .warning {
+      margin-top: auto;
+      border: 1px solid #fecaca;
+      background: var(--red-soft);
+      color: #991b1b;
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-size: 0.9rem;
+    }
+
+    .warning.caution {
+      border-color: #fde68a;
+      background: var(--amber-soft);
+      color: #92400e;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px 22px;
+      color: var(--muted);
+      box-shadow: var(--shadow);
+    }
+
+    .footer-note strong {
+      color: var(--text);
+    }
+
+    code.inline {
+      font-family: var(--mono);
+      color: var(--text);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      padding: 2px 6px;
+      border-radius: 8px;
+    }
+
+    .empty {
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      border-radius: 22px;
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty h3 {
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+
+
+    .theme-toggle {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin: 16px 0 0;
+      padding: 5px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface-soft);
+    }
+
+    .theme-btn {
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 10px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--text);
+    }
+
+    .theme-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 6px 16px rgba(17, 24, 39, 0.08);
+    }
+
+    [data-theme="dark"] .theme-btn.active {
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    [data-theme="dark"] .toc a {
+      color: #d1d5db;
+    }
+
+    [data-theme="dark"] .toc a:hover {
+      background: var(--accent-soft);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .search,
+    [data-theme="dark"] kbd,
+    [data-theme="dark"] .card {
+      background: var(--surface);
+    }
+
+    [data-theme="dark"] .button {
+      background: #f9fafb;
+      color: #111827;
+    }
+
+    [data-theme="dark"] .button:hover {
+      background: #ffffff;
+    }
+
+    [data-theme="dark"] .detail strong,
+    [data-theme="dark"] .footer-note strong,
+    [data-theme="dark"] code.inline {
+      color: var(--text);
+    }
+
+    @media (max-width: 1100px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+      }
+
+      .toc {
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        width: min(100% - 28px, 1480px);
+        padding: 14px 0;
+        gap: 14px;
+      }
+
+      .hero {
+        padding: 24px 20px;
+        border-radius: 22px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .section-header {
+        padding: 20px 18px 4px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+        padding: 14px 18px 20px;
+      }
+
+      h1 {
+        font-size: 2.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">G</div>
+        <div>
+          <h2>Git Reference</h2>
+          <p>Clean, searchable guide</p>
+        </div>
+      </div>
+
+      <div class="theme-toggle" role="group" aria-label="Choose color theme">
+        <button class="theme-btn active" id="lightThemeBtn" type="button">☀️ Light</button>
+        <button class="theme-btn" id="darkThemeBtn" type="button">🌙 Dark</button>
+      </div>
+
+      <div class="side-note">
+        Press <kbd>/</kbd> to search. Press <kbd>Esc</kbd> to clear and leave search.
+      </div>
+
+      <div class="sidebar-title">Contents</div>
+      <nav id="toc" class="toc"></nav>
+
+      <div class="sidebar-title">Legend</div>
+      <div class="legend">
+        <span class="badge beginner">Beginner</span>
+        <span class="badge intermediate">Intermediate</span>
+        <span class="badge advanced">Advanced</span>
+        <span class="badge safe">Safe</span>
+        <span class="badge caution">Caution</span>
+        <span class="badge destructive">Destructive</span>
+      </div>
+    </aside>
+
+    <main>
+      <header class="hero">
+        <div class="eyebrow">Git Command Guide</div>
+        <h1>Complete Git Commands Reference</h1>
+        <p class="lead">
+          A clean, practical reference for common and advanced Git commands, including full setup and safe-branch editing flows, examples, usage notes, risk labels, and copy buttons.
+        </p>
+
+        <div class="stats" id="stats"></div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <span class="search-icon">⌕</span>
+            <input id="searchInput" class="search" type="search" placeholder="Search commands, examples, risk level, or category..." />
+          </div>
+          <button class="button" id="clearSearch">Clear</button>
+        </div>
+
+        <div class="result-row">
+          <span id="resultInfo">Loading guide...</span>
+          <div class="quick-tags">
+            <span>Offline HTML</span>
+            <span>Copy commands</span>
+            <span>Local to GitHub flow</span>
+            <span>Safe branch workflow</span>
+            <span>Responsive</span>
+          </div>
+        </div>
+      </header>
+
+      <div id="content" class="content"></div>
+
+      <footer class="footer-note">
+        <strong>Best practice:</strong>
+        Use a proper <code class="inline">.gitignore</code> file to avoid tracking secrets,
+        build outputs, and dependency folders such as <code class="inline">node_modules</code>.
+        Use <code class="inline">git push --force-with-lease</code> instead of plain force push
+        when rewriting remote history is unavoidable.
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const lightThemeBtn = document.getElementById("lightThemeBtn");
+    const darkThemeBtn = document.getElementById("darkThemeBtn");
+    const savedTheme = localStorage.getItem("gitGuideTheme") || "light";
+
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      localStorage.setItem("gitGuideTheme", theme);
+      lightThemeBtn.classList.toggle("active", theme === "light");
+      darkThemeBtn.classList.toggle("active", theme === "dark");
+    }
+
+    lightThemeBtn.addEventListener("click", () => setTheme("light"));
+    darkThemeBtn.addEventListener("click", () => setTheme("dark"));
+    setTheme(savedTheme);
+
+    const guide = [
+      {
+        id: "full-local-to-github-flow",
+        title: "Full Flow: Create a Local Folder and Link It to GitHub",
+        description: "A complete beginner-friendly workflow for creating a project folder on your computer, turning it into a Git repository, connecting it to GitHub, and pushing your first commit.",
+        items: [
+          {
+            command: "mkdir MyProject",
+            does: "Creates a new folder on your computer for your project.",
+            when: "Use it when you are starting a brand-new project locally before connecting it to GitHub.",
+            example: "mkdir Nexumind-Performance-Testing",
+            notes: "Choose a clear folder name. Your local folder name does not have to match the GitHub repository name, but matching names can make things easier.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "cd MyProject",
+            does: "Moves your terminal into the new project folder.",
+            when: "Use it right after creating the folder so all following Git commands run inside the correct project.",
+            example: "cd Nexumind-Performance-Testing",
+            notes: "Always check that your terminal path is inside the correct folder before running Git commands.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git init",
+            does: "Turns the current folder into a Git repository.",
+            when: "Use it once inside a local project folder that is not already tracked by Git.",
+            example: "git init",
+            notes: "This creates a hidden .git folder. Do not delete it unless you intentionally want to remove Git history from the project.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "echo # MyProject > README.md",
+            does: "Creates a simple README.md file for your project.",
+            when: "Use it when you want your GitHub repository to show a project title or short introduction on the repo page.",
+            example: "echo # Nexumind Performance Testing > README.md",
+            notes: "You can edit README.md later in VS Code and add setup instructions, project goals, screenshots, or usage notes.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git status",
+            does: "Shows which files are untracked, modified, or staged.",
+            when: "Use it before adding or committing files to confirm what Git will include.",
+            example: "git status",
+            notes: "This is a safe command. Use it often to avoid committing the wrong files.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git add .",
+            does: "Stages all files in the current folder so they are ready to be committed.",
+            when: "Use it after creating or editing project files that you want to save in Git history.",
+            example: "git add .",
+            notes: "Before using this, make sure sensitive files such as .env are listed in .gitignore so they are not uploaded to GitHub.",
+            difficulty: "Beginner",
+            risk: "Caution"
+          },
+          {
+            command: "git commit -m \"Initial commit\"",
+            does: "Creates your first commit and saves the staged files into Git history.",
+            when: "Use it after staging files with git add.",
+            example: "git commit -m \"Initial commit\"",
+            notes: "A commit is a saved checkpoint. Use clear commit messages that describe what changed.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git branch -M main",
+            does: "Renames the current branch to main.",
+            when: "Use it before the first push if your local branch is called master or if you want to standardize on main.",
+            example: "git branch -M main",
+            notes: "GitHub commonly uses main as the default branch name.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git remote add origin https://github.com/USERNAME/REPOSITORY.git",
+            does: "Connects your local Git repository to a GitHub repository.",
+            when: "Use it after creating an empty repository on GitHub.",
+            example: "git remote add origin https://github.com/Yousif-Ahmed-Aldhafari/Nexumind-Performance-Testing.git",
+            notes: "Replace USERNAME and REPOSITORY with your real GitHub username and repository name. If origin already exists, use git remote set-url origin <url> instead.",
+            difficulty: "Beginner",
+            risk: "Caution"
+          },
+          {
+            command: "git remote -v",
+            does: "Shows the GitHub remote URL connected to your local repository.",
+            when: "Use it to verify that your project is connected to the correct GitHub repository before pushing.",
+            example: "git remote -v",
+            notes: "If the URL is wrong, fix it with git remote set-url origin <new-url> before pushing.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git push -u origin main",
+            does: "Uploads your local main branch to GitHub and sets the upstream branch.",
+            when: "Use it for the first push from a new local repository to GitHub.",
+            example: "git push -u origin main",
+            notes: "After this first push, you can usually use git push by itself for future uploads.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git push",
+            does: "Uploads future local commits to the connected GitHub repository.",
+            when: "Use it after making new commits once the upstream branch is already configured.",
+            example: "git push",
+            notes: "If Git says there is no upstream branch, use git push -u origin main once.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          }
+        ]
+      },
+      {
+        id: "safe-branch-edit-merge-flow",
+        title: "Full Flow: Create a Safe Editing Branch, Merge, or Discard",
+        description: "A complete workflow for making a separate branch to edit the project safely, test your changes, then either merge the branch into main or discard it if you do not want the edits.",
+        items: [
+          {
+            command: "git switch main",
+            does: "Moves you back to the main branch before creating a new work branch.",
+            when: "Use it before starting new work so your new branch starts from the stable main project.",
+            example: "git switch main",
+            notes: "If Git refuses because you have uncommitted changes, commit them, stash them, or discard them before switching.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git pull",
+            does: "Downloads and merges the latest changes from GitHub into your local main branch.",
+            when: "Use it before creating a new branch so your work starts from the latest version of the project.",
+            example: "git pull",
+            notes: "If you work alone this is usually simple. If there are conflicts, resolve them before creating your branch.",
+            difficulty: "Beginner",
+            risk: "Caution"
+          },
+          {
+            command: "git switch -c edit-feature-name",
+            does: "Creates a new branch and switches to it immediately.",
+            when: "Use it when you want a safe copy of the project for editing without changing main directly.",
+            example: "git switch -c improve-html-design",
+            notes: "Use a clear branch name such as fix-login-bug, update-readme, improve-html-design, or add-cypress-tests.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git branch",
+            does: "Lists local branches and shows which branch you are currently using.",
+            when: "Use it to confirm that you are working on your new branch and not directly on main.",
+            example: "git branch",
+            notes: "The current branch is marked with an asterisk. Make sure the asterisk is beside your editing branch before making changes.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git status",
+            does: "Shows changed, staged, and untracked files while you are editing.",
+            when: "Use it often while working to understand what changed before committing.",
+            example: "git status",
+            notes: "This helps you avoid accidentally committing files that should not be included.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git diff",
+            does: "Shows the exact unstaged code changes you made.",
+            when: "Use it before staging files to review your edits carefully.",
+            example: "git diff",
+            notes: "This is a safe review command. It does not change your files.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git add .",
+            does: "Stages all current changes so they are ready to be committed.",
+            when: "Use it when you have reviewed your changes and want to save them in a commit.",
+            example: "git add .",
+            notes: "Check git status first. Make sure secrets such as .env files are ignored before staging everything.",
+            difficulty: "Beginner",
+            risk: "Caution"
+          },
+          {
+            command: "git commit -m \"Describe the edits\"",
+            does: "Saves your staged changes as a commit on the editing branch.",
+            when: "Use it after staging your changes and confirming they belong in the branch.",
+            example: "git commit -m \"Improve HTML guide branch workflow\"",
+            notes: "Commit messages should describe the reason or result of the change, not just say update.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git push -u origin edit-feature-name",
+            does: "Uploads your editing branch to GitHub and links it to the remote branch.",
+            when: "Use it if you want to back up the branch online, work from another computer, or open a pull request on GitHub.",
+            example: "git push -u origin improve-html-design",
+            notes: "After the first push, you can usually use git push by itself for future commits on this branch.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git switch main",
+            does: "Returns to the main branch after your editing branch is finished and tested.",
+            when: "Use it when you are ready to merge your finished branch into the main project.",
+            example: "git switch main",
+            notes: "Only switch back to main when your branch changes are committed or safely stashed.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git pull",
+            does: "Updates main one more time before merging your editing branch.",
+            when: "Use it right before merging so main is current with GitHub.",
+            example: "git pull",
+            notes: "This reduces the chance of merge conflicts and keeps your local main branch fresh.",
+            difficulty: "Beginner",
+            risk: "Caution"
+          },
+          {
+            command: "git merge edit-feature-name",
+            does: "Merges the finished editing branch into main.",
+            when: "Use it after testing and confirming that the edits are correct.",
+            example: "git merge improve-html-design",
+            notes: "If Git reports conflicts, open the conflicted files, choose the correct code, then run git add . and git commit if Git asks for a merge commit.",
+            difficulty: "Intermediate",
+            risk: "Caution"
+          },
+          {
+            command: "git push",
+            does: "Uploads the updated main branch to GitHub after the merge.",
+            when: "Use it after merging the branch locally so GitHub receives the final confirmed version.",
+            example: "git push",
+            notes: "This makes the merged work available on the GitHub main branch.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git branch -d edit-feature-name",
+            does: "Deletes the local editing branch after it has been merged successfully.",
+            when: "Use it when the branch is finished and you no longer need it locally.",
+            example: "git branch -d improve-html-design",
+            notes: "The -d option is safer than -D because it refuses to delete a branch that has not been merged.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git push origin --delete edit-feature-name",
+            does: "Deletes the editing branch from GitHub after it has been merged.",
+            when: "Use it after merging if you pushed the branch to GitHub and want to keep the remote repository clean.",
+            example: "git push origin --delete improve-html-design",
+            notes: "This deletes only the branch reference on GitHub, not the commits that were already merged into main.",
+            difficulty: "Intermediate",
+            risk: "Caution"
+          },
+          {
+            command: "git switch main && git branch -D edit-feature-name",
+            does: "Discards an unwanted local editing branch without merging it into main.",
+            when: "Use it when you decide the edits are wrong, experimental, or no longer needed.",
+            example: "git switch main && git branch -D improve-html-design",
+            notes: "This is destructive for unmerged branch work. Only use -D when you are sure you do not need the branch commits.",
+            difficulty: "Advanced",
+            risk: "Destructive"
+          },
+          {
+            command: "git push origin --delete edit-feature-name",
+            does: "Deletes an unwanted branch from GitHub if you had already pushed it.",
+            when: "Use it when you discard a branch and also want to remove its remote copy from GitHub.",
+            example: "git push origin --delete improve-html-design",
+            notes: "Only run this if you are sure the remote branch is no longer needed.",
+            difficulty: "Intermediate",
+            risk: "Caution"
+          },
+          {
+            command: "git restore .",
+            does: "Discards all unstaged edits in the current branch.",
+            when: "Use it when you made changes inside the editing branch but want to throw away the current uncommitted edits and start over.",
+            example: "git restore .",
+            notes: "This permanently removes unstaged file edits. Use git status and git diff before running it.",
+            difficulty: "Intermediate",
+            risk: "Destructive"
+          },
+          {
+            command: "git reset --hard HEAD",
+            does: "Resets the current branch to the last commit and removes staged and unstaged changes.",
+            when: "Use it only when you want to completely discard all uncommitted work in the current branch.",
+            example: "git reset --hard HEAD",
+            notes: "This is destructive. It can permanently delete local edits that were not committed.",
+            difficulty: "Advanced",
+            risk: "Destructive"
+          }
+        ]
+      },
+
+      {
+        id: "setup",
+        title: "Git Setup & Configuration",
+        description: "Configure your identity, inspect your current settings, and personalize Git behavior.",
+        items: [
+          {
+            command: 'git config --global user.name "Your Name"',
+            does: "Sets the name Git records in commits you create on this machine.",
+            when: "Use this once when setting up Git on a new computer, or any time you want to change the author name used in future commits.",
+            example: 'git config --global user.name "Jane Doe"',
+            notes: "The --global flag stores the setting in your user profile for all repositories on this machine.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: 'git config --global user.email "you@example.com"',
+            does: "Sets the email address Git records in your commits.",
+            when: "Use this during initial setup, especially if you want commits to be associated with a hosting platform account such as GitHub or GitLab.",
+            example: 'git config --global user.email "jane@example.com"',
+            notes: "Make sure the email matches the one you want to appear in commit history.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git config --list",
+            does: "Displays all active Git configuration values from system, global, and local scope.",
+            when: "Use it when troubleshooting configuration issues or checking which settings are currently applied.",
+            example: "git config --list",
+            notes: "Add --show-origin if you want to see which config file each setting came from.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          }
+        ]
+      },
+      {
+        id: "init-clone",
+        title: "Repository Initialization & Cloning",
+        description: "Create a new repository or copy an existing one from a remote source.",
+        items: [
+          {
+            command: "git init",
+            does: "Creates a new empty Git repository in the current directory.",
+            when: "Use it when starting version control in a project that is not already tracked by Git.",
+            example: "git init",
+            notes: "This creates a .git directory that stores commit history, refs, and configuration.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git clone <url>",
+            does: "Copies a remote repository to your local machine, including its history and remote configuration.",
+            when: "Use it when you want to work on an existing project hosted elsewhere.",
+            example: "git clone https://github.com/user/project.git",
+            notes: "By default, Git creates a new folder named after the repository.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git clone --branch <branch> <url>",
+            does: "Clones a repository and checks out a specific branch immediately.",
+            when: "Use it when you know you need to start work from a branch other than the default branch.",
+            example: "git clone --branch develop https://github.com/user/project.git",
+            notes: "This can save a step when you only need a specific branch right away.",
+            difficulty: "Intermediate",
+            risk: "Safe"
+          }
+        ]
+      },
+      {
+        id: "status-staging",
+        title: "Checking Status & Staging Files",
+        description: "See what changed and decide which file changes should be prepared for the next commit.",
+        items: [
+          {
+            command: "git status",
+            does: "Shows the current repository state, including modified, staged, and untracked files.",
+            when: "Use it constantly to understand what Git sees before staging, committing, or switching branches.",
+            example: "git status",
+            notes: "A short version is available with git status -sb for a more compact summary.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git add <file>",
+            does: "Stages a specific file so its current changes are included in the next commit.",
+            when: "Use it when you want precise control over which files are committed.",
+            example: "git add src/app.js",
+            notes: "Staging does not create a commit yet; it only prepares content for the next commit.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git add .",
+            does: "Stages all changes in the current directory and its subdirectories.",
+            when: "Use it when you are confident that all current changes should go into the next commit.",
+            example: "git add .",
+            notes: "Be careful not to stage files you did not intend to include. Run git status afterward to verify.",
+            difficulty: "Beginner",
+            risk: "Caution"
+          },
+          {
+            command: "git add -p",
+            does: "Interactively stages selected parts of changes instead of entire files.",
+            when: "Use it when one file contains multiple unrelated edits and you want clean, focused commits.",
+            example: "git add -p",
+            notes: "This is excellent for splitting work into meaningful commits.",
+            difficulty: "Intermediate",
+            risk: "Safe"
+          },
+          {
+            command: "git rm --cached <file>",
+            does: "Removes a file from Git tracking while keeping the file on disk.",
+            when: "Use it when a file was accidentally committed and should now be ignored, such as a local config file.",
+            example: "git rm --cached .env",
+            notes: "Usually followed by adding the file to .gitignore.",
+            difficulty: "Intermediate",
+            risk: "Caution"
+          }
+        ]
+      },
+      {
+        id: "commits",
+        title: "Committing Changes",
+        description: "Record staged changes into the project history with meaningful commit messages.",
+        items: [
+          {
+            command: 'git commit -m "message"',
+            does: "Creates a new commit using the files currently staged in the index.",
+            when: "Use it whenever you complete a logical unit of work and want to save it in project history.",
+            example: 'git commit -m "Add login form validation"',
+            notes: "Write clear, concise messages that explain the intent of the change.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: 'git commit -am "message"',
+            does: "Stages modifications to already tracked files and commits them in one step.",
+            when: "Use it for quick commits when you only changed tracked files and do not need to stage new files.",
+            example: 'git commit -am "Fix button alignment"',
+            notes: "This does not include untracked files. New files still need git add first.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git commit --amend",
+            does: "Replaces the most recent commit with a new one, optionally changing its message or contents.",
+            when: "Use it to fix the last commit, such as correcting the message or adding a forgotten file.",
+            example: "git commit --amend",
+            notes: "Avoid amending commits that were already pushed and shared unless your team allows history rewrites.",
+            difficulty: "Intermediate",
+            risk: "Caution"
+          }
+        ]
+      },
+      {
+        id: "history-diff-logs",
+        title: "Viewing History, Logs & Diffs",
+        description: "Inspect commit history, compare file changes, and understand how the code evolved.",
+        items: [
+          {
+            command: "git log --oneline --graph --decorate --all",
+            does: "Shows a compact, visualized commit history across all branches.",
+            when: "Use it when you need a quick picture of branch structure and recent work.",
+            example: "git log --oneline --graph --decorate --all",
+            notes: "This is one of the most useful log views for day-to-day work.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git show <commit>",
+            does: "Displays details for a specific commit, including its metadata and patch.",
+            when: "Use it when you want to inspect exactly what a particular commit changed.",
+            example: "git show a1b2c3d",
+            notes: "You can also use git show HEAD to inspect the latest commit.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git diff",
+            does: "Shows unstaged changes between your working directory and the staging area.",
+            when: "Use it before staging or committing so you can review what changed.",
+            example: "git diff",
+            notes: "This does not show staged changes. Use git diff --staged for those.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git diff --staged",
+            does: "Shows the changes that are currently staged and ready to be committed.",
+            when: "Use it just before committing to verify the exact patch that will be saved.",
+            example: "git diff --staged",
+            notes: "Very helpful for catching accidental staging.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git blame <file>",
+            does: "Shows who last changed each line of a file and in which commit.",
+            when: "Use it when investigating the history of a line of code or tracking down the origin of a change.",
+            example: "git blame src/index.js",
+            notes: "Useful for debugging history, but do not use it to assign blame in a social sense.",
+            difficulty: "Intermediate",
+            risk: "Safe"
+          }
+        ]
+      },
+      {
+        id: "branches",
+        title: "Branch Creation & Management",
+        description: "Create branches, inspect them, and organize work so features and fixes stay isolated.",
+        items: [
+          {
+            command: "git branch",
+            does: "Lists local branches and indicates the currently checked-out branch.",
+            when: "Use it when you want to see what branches exist in your local repository.",
+            example: "git branch",
+            notes: "Add -a to show remote-tracking branches too.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git branch <name>",
+            does: "Creates a new branch at the current commit.",
+            when: "Use it before starting a new feature, experiment, or fix that should be isolated from your current branch.",
+            example: "git branch feature/auth-ui",
+            notes: "This creates the branch but does not switch to it.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git switch <name>",
+            does: "Switches your working tree to an existing branch.",
+            when: "Use it when moving between lines of work or reviewing another branch.",
+            example: "git switch main",
+            notes: "Git may stop you if you have conflicting uncommitted changes.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git switch -c <name>",
+            does: "Creates a new branch and switches to it immediately.",
+            when: "Use it as the modern, clear way to start a new branch and begin working right away.",
+            example: "git switch -c feature/payment-flow",
+            notes: "This is often easier to read than older checkout syntax.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git checkout -b <name>",
+            does: "Creates and switches to a new branch using the older checkout syntax.",
+            when: "Use it when working in environments or teams that still use checkout heavily.",
+            example: "git checkout -b hotfix/navbar-overlap",
+            notes: "Git switch is generally preferred for clarity, but checkout is still common and important to know.",
+            difficulty: "Intermediate",
+            risk: "Safe"
+          }
+        ]
+      },
+      {
+        id: "merge-rebase",
+        title: "Merging & Rebasing",
+        description: "Combine lines of development and keep branch history clean or structured.",
+        items: [
+          {
+            command: "git merge <branch>",
+            does: "Combines the named branch into your current branch.",
+            when: "Use it when you want to bring completed work from another branch into the branch you are on.",
+            example: "git merge feature/auth-ui",
+            notes: "If histories diverged, Git may create a merge commit or may fast-forward depending on the situation.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git merge --no-ff <branch>",
+            does: "Forces Git to create a merge commit even when a fast-forward merge is possible.",
+            when: "Use it when you want to preserve the fact that a feature branch existed as a separate unit of work.",
+            example: "git merge --no-ff feature/reporting",
+            notes: "Helpful for maintaining clearer branch structure in history.",
+            difficulty: "Intermediate",
+            risk: "Safe"
+          },
+          {
+            command: "git rebase <branch>",
+            does: "Replays your current branch commits on top of another branch.",
+            when: "Use it to update a feature branch with the latest changes from main while keeping a linear history.",
+            example: "git rebase main",
+            notes: "Rebasing rewrites commit history. Avoid rebasing shared branches unless your team expects it.",
+            difficulty: "Intermediate",
+            risk: "Caution"
+          },
+          {
+            command: "git rebase -i HEAD~5",
+            does: "Starts an interactive rebase for the last 5 commits, allowing you to reorder, squash, edit, or drop them.",
+            when: "Use it to clean up local history before opening a pull request or sharing your work.",
+            example: "git rebase -i HEAD~5",
+            notes: "Very powerful, but it rewrites history. Use carefully and do not rewrite public history casually.",
+            difficulty: "Advanced",
+            risk: "Caution"
+          }
+        ]
+      },
+      {
+        id: "remotes",
+        title: "Working with Remote Repositories",
+        description: "Inspect remote connections and connect your local repository to remote hosting services.",
+        items: [
+          {
+            command: "git remote -v",
+            does: "Shows configured remote repositories and their fetch and push URLs.",
+            when: "Use it to confirm where your repository pulls from and pushes to.",
+            example: "git remote -v",
+            notes: "Very useful when troubleshooting push and pull issues.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git remote add origin <url>",
+            does: "Adds a new remote named origin.",
+            when: "Use it when connecting a local repository to a new remote repository for the first time.",
+            example: "git remote add origin https://github.com/user/project.git",
+            notes: "Origin is a convention, not a special word. You can use other remote names if needed.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git remote set-url origin <url>",
+            does: "Changes the URL associated with an existing remote.",
+            when: "Use it when a repository moves or when you need to switch between HTTPS and SSH URLs.",
+            example: "git remote set-url origin git@github.com:user/project.git",
+            notes: "This only changes the remote connection; it does not affect commit history.",
+            difficulty: "Intermediate",
+            risk: "Safe"
+          },
+          {
+            command: "git remote remove origin",
+            does: "Removes the remote named origin from the repository configuration.",
+            when: "Use it when disconnecting from a remote or replacing it with a different one.",
+            example: "git remote remove origin",
+            notes: "This does not delete the remote repository itself; it only removes the local reference.",
+            difficulty: "Intermediate",
+            risk: "Caution"
+          },
+          {
+            command: "git remote prune origin",
+            does: "Deletes local references to remote branches that no longer exist on the remote.",
+            when: "Use it to clean up stale remote-tracking branches after branches have been deleted on the server.",
+            example: "git remote prune origin",
+            notes: "Good housekeeping command, especially on long-lived repositories.",
+            difficulty: "Intermediate",
+            risk: "Safe"
+          }
+        ]
+      },
+      {
+        id: "fetch-pull-push",
+        title: "Fetching, Pulling & Pushing",
+        description: "Move changes between your local repository and its remote counterpart.",
+        items: [
+          {
+            command: "git fetch origin",
+            does: "Downloads new commits and refs from the remote without merging them into your current branch.",
+            when: "Use it when you want to inspect incoming changes before integrating them.",
+            example: "git fetch origin",
+            notes: "Safer than pull when you want explicit control over integration.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git pull",
+            does: "Fetches from the remote and then integrates the changes into the current branch.",
+            when: "Use it when you want a quick way to update your local branch with remote changes.",
+            example: "git pull",
+            notes: "By default this often performs a merge after fetch, depending on configuration.",
+            difficulty: "Beginner",
+            risk: "Caution"
+          },
+          {
+            command: "git pull --rebase",
+            does: "Fetches remote changes and rebases your local commits on top of them instead of merging.",
+            when: "Use it when you want to update your branch while keeping history linear.",
+            example: "git pull --rebase",
+            notes: "This is popular in teams that prefer a clean history without extra merge commits.",
+            difficulty: "Intermediate",
+            risk: "Caution"
+          },
+          {
+            command: "git push",
+            does: "Uploads local commits from the current branch to its configured upstream branch.",
+            when: "Use it after committing when you are ready to share your work with the remote repository.",
+            example: "git push",
+            notes: "This requires an upstream branch to already be configured.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git push -u origin main",
+            does: "Pushes your local main branch to origin and sets it as the upstream branch.",
+            when: "Use it the first time you push a local branch to a remote.",
+            example: "git push -u origin main",
+            notes: "After this, future git push and git pull commands can often omit the remote and branch names.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git push --force-with-lease",
+            does: "Force-pushes your branch, but only if the remote has not changed in unexpected ways.",
+            when: "Use it when you must update remote history after a rebase or amend on a branch you already pushed.",
+            example: "git push --force-with-lease",
+            notes: "Safer than git push --force because it protects against overwriting other people's newly pushed work.",
+            difficulty: "Advanced",
+            risk: "Destructive"
+          }
+        ]
+      },
+      {
+        id: "undo",
+        title: "Undoing Changes: Restore, Reset & Revert",
+        description: "Back out working tree, staging, or commit history changes depending on what needs to be undone.",
+        items: [
+          {
+            command: "git restore <file>",
+            does: "Discards unstaged changes in a file and restores it to the version in the index or a specified source.",
+            when: "Use it when you want to throw away local edits in a file that you no longer want.",
+            example: "git restore src/app.js",
+            notes: "This permanently removes the unstaged changes in the file.",
+            difficulty: "Beginner",
+            risk: "Caution"
+          },
+          {
+            command: "git restore --staged <file>",
+            does: "Removes a file from the staging area without discarding its working tree changes.",
+            when: "Use it when you staged a file by mistake and want to unstage it before committing.",
+            example: "git restore --staged package.json",
+            notes: "This is the modern replacement for many uses of git reset <file>.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git reset --soft HEAD~1",
+            does: "Moves HEAD back one commit but keeps all changes staged.",
+            when: "Use it when you want to redo the last commit while preserving its content in the index.",
+            example: "git reset --soft HEAD~1",
+            notes: "Useful when you need to rewrite the most recent commit cleanly.",
+            difficulty: "Intermediate",
+            risk: "Caution"
+          },
+          {
+            command: "git reset HEAD~1",
+            does: "Moves HEAD back one commit and keeps the changes in your working directory, but unstaged.",
+            when: "Use it when you want to undo the last commit while continuing to edit the files.",
+            example: "git reset HEAD~1",
+            notes: "This is the default mixed reset mode when no explicit mode is supplied.",
+            difficulty: "Intermediate",
+            risk: "Caution"
+          },
+          {
+            command: "git reset --hard HEAD~1",
+            does: "Moves HEAD back one commit and discards both staged and working directory changes.",
+            when: "Use it only when you are absolutely sure you want to destroy the local changes being removed.",
+            example: "git reset --hard HEAD~1",
+            notes: "This is destructive. It can permanently erase local work that is not recoverable through normal means unless you can find it in the reflog.",
+            difficulty: "Advanced",
+            risk: "Destructive"
+          },
+          {
+            command: "git revert <commit>",
+            does: "Creates a new commit that reverses the changes introduced by an earlier commit.",
+            when: "Use it when a bad commit has already been shared and you want to safely undo it without rewriting history.",
+            example: "git revert a1b2c3d",
+            notes: "Preferred over reset on shared branches because it preserves history.",
+            difficulty: "Intermediate",
+            risk: "Safe"
+          }
+        ]
+      },
+      {
+        id: "stash",
+        title: "Stashing Changes",
+        description: "Temporarily save uncommitted work so you can switch context and come back later.",
+        items: [
+          {
+            command: 'git stash push -m "wip: message"',
+            does: "Stores your uncommitted changes in a stash entry with an optional message.",
+            when: "Use it when you need to pause current work quickly and switch to another branch or task.",
+            example: 'git stash push -m "wip: checkout refactor"',
+            notes: "This is ideal for short-term context switching when you do not want to make a real commit yet.",
+            difficulty: "Intermediate",
+            risk: "Safe"
+          },
+          {
+            command: "git stash list",
+            does: "Shows all stash entries currently saved in the repository.",
+            when: "Use it when you need to inspect saved work before applying or dropping it.",
+            example: "git stash list",
+            notes: "Entries are named like stash@{0}, stash@{1}, and so on.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git stash pop",
+            does: "Applies the most recent stash and removes it from the stash list if successful.",
+            when: "Use it when you are ready to resume previously stashed work.",
+            example: "git stash pop",
+            notes: "Conflicts may occur if the repository changed significantly since the stash was created.",
+            difficulty: "Intermediate",
+            risk: "Caution"
+          }
+        ]
+      },
+      {
+        id: "tags",
+        title: "Tags & Releases",
+        description: "Mark specific commits as important milestones such as releases or deployment points.",
+        items: [
+          {
+            command: "git tag",
+            does: "Lists existing tags in the repository.",
+            when: "Use it when you want to inspect release markers or other named points in history.",
+            example: "git tag",
+            notes: "Add -l with a pattern to filter tags, such as git tag -l 'v1.*'.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: 'git tag -a v1.0.0 -m "Release 1.0.0"',
+            does: "Creates an annotated tag with metadata and a message.",
+            when: "Use it for meaningful release points that should carry author, date, and description information.",
+            example: 'git tag -a v1.0.0 -m "Release 1.0.0"',
+            notes: "Annotated tags are generally preferred over lightweight tags for releases.",
+            difficulty: "Intermediate",
+            risk: "Safe"
+          },
+          {
+            command: "git push origin v1.0.0",
+            does: "Pushes a specific tag to the remote repository.",
+            when: "Use it after creating a tag that should be shared publicly or with your team.",
+            example: "git push origin v1.0.0",
+            notes: "Tags are not automatically pushed with normal git push unless configured.",
+            difficulty: "Intermediate",
+            risk: "Safe"
+          },
+          {
+            command: "git push --tags",
+            does: "Pushes all local tags to the remote repository.",
+            when: "Use it when you intentionally want every local tag to be shared.",
+            example: "git push --tags",
+            notes: "Be sure you actually want all tags pushed, especially in long-lived repositories.",
+            difficulty: "Intermediate",
+            risk: "Caution"
+          }
+        ]
+      },
+      {
+        id: "clean",
+        title: "Cleaning Untracked Files",
+        description: "Remove files Git is not tracking, such as generated outputs or temporary artifacts.",
+        items: [
+          {
+            command: "git clean -n",
+            does: "Performs a dry run and shows which untracked files and directories would be removed.",
+            when: "Use it before a real clean command so you can verify the impact safely.",
+            example: "git clean -n",
+            notes: "Always start with -n when learning or when the working directory contains important local files.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git clean -fd",
+            does: "Deletes untracked files and directories.",
+            when: "Use it when you want to remove clutter such as temporary files or generated folders not tracked by Git.",
+            example: "git clean -fd",
+            notes: "This permanently deletes untracked content. Review with git clean -n first.",
+            difficulty: "Advanced",
+            risk: "Destructive"
+          },
+          {
+            command: "git clean -fdx",
+            does: "Deletes untracked files, directories, and ignored files as well.",
+            when: "Use it when you need a completely fresh working directory, for example before a clean build.",
+            example: "git clean -fdx",
+            notes: "Extremely destructive because it removes ignored files too, which may include local environment files or build artifacts you still need.",
+            difficulty: "Advanced",
+            risk: "Destructive"
+          }
+        ]
+      },
+      {
+        id: "aliases",
+        title: "Git Aliases",
+        description: "Create custom shortcuts to speed up frequently used commands.",
+        items: [
+          {
+            command: "git config --global alias.st status",
+            does: "Creates a shortcut so git st runs git status.",
+            when: "Use it to save time on commonly typed commands.",
+            example: "git config --global alias.st status",
+            notes: "After running this, you can use git st instead of git status.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git config --global alias.co checkout",
+            does: "Creates a shortcut so git co runs git checkout.",
+            when: "Use it if your workflow still relies heavily on checkout.",
+            example: "git config --global alias.co checkout",
+            notes: "Many developers keep short aliases for branch navigation.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          },
+          {
+            command: "git config --global alias.br branch",
+            does: "Creates a shortcut so git br runs git branch.",
+            when: "Use it when you often create or inspect branches.",
+            example: "git config --global alias.br branch",
+            notes: "Aliases are stored in your Git configuration and apply wherever that scope is active.",
+            difficulty: "Beginner",
+            risk: "Safe"
+          }
+        ]
+      },
+      {
+        id: "submodules",
+        title: "Submodules",
+        description: "Track another Git repository inside your repository at a specific commit.",
+        items: [
+          {
+            command: "git submodule add <url> <path>",
+            does: "Adds another repository as a submodule at the given path.",
+            when: "Use it when your project depends on a separate repository that should remain independently versioned.",
+            example: "git submodule add https://github.com/user/lib.git vendor/lib",
+            notes: "Submodules can be powerful but add complexity. Make sure your team understands the workflow.",
+            difficulty: "Advanced",
+            risk: "Caution"
+          },
+          {
+            command: "git submodule update --init --recursive",
+            does: "Initializes and updates submodules, including nested submodules.",
+            when: "Use it after cloning a project that contains submodules, or after submodule references change.",
+            example: "git submodule update --init --recursive",
+            notes: "Without this, submodule directories may exist but remain empty or out of date.",
+            difficulty: "Advanced",
+            risk: "Safe"
+          },
+          {
+            command: "git submodule update --remote",
+            does: "Updates submodules to the latest commit from their configured remote-tracking branches.",
+            when: "Use it when you intentionally want to pull newer upstream submodule revisions.",
+            example: "git submodule update --remote",
+            notes: "This can change the recorded submodule commit, so review and commit the result intentionally.",
+            difficulty: "Advanced",
+            risk: "Caution"
+          }
+        ]
+      },
+      {
+        id: "cherry-conflicts",
+        title: "Cherry-picking & Conflict Resolution",
+        description: "Apply specific commits selectively and handle conflicts during merges or rebases.",
+        items: [
+          {
+            command: "git cherry-pick <commit>",
+            does: "Applies the changes introduced by a specific commit onto your current branch.",
+            when: "Use it when you need one isolated fix or feature commit from another branch without merging everything.",
+            example: "git cherry-pick a1b2c3d",
+            notes: "Very useful for backporting hotfixes to release branches.",
+            difficulty: "Intermediate",
+            risk: "Caution"
+          },
+          {
+            command: "git merge --abort",
+            does: "Cancels an in-progress merge and restores the repository to the pre-merge state when possible.",
+            when: "Use it when a merge becomes problematic and you want to stop and start over.",
+            example: "git merge --abort",
+            notes: "This only works while a merge is in progress.",
+            difficulty: "Intermediate",
+            risk: "Safe"
+          },
+          {
+            command: "git rebase --continue",
+            does: "Continues a rebase after you resolve conflicts and stage the resolved files.",
+            when: "Use it during an interrupted rebase after conflict resolution is complete.",
+            example: "git rebase --continue",
+            notes: "If conflicts remain unresolved, Git will stop again and tell you what still needs attention.",
+            difficulty: "Intermediate",
+            risk: "Safe"
+          },
+          {
+            command: "git rebase --abort",
+            does: "Cancels an in-progress rebase and returns the branch to its previous state.",
+            when: "Use it when a rebase becomes too messy or no longer makes sense to continue.",
+            example: "git rebase --abort",
+            notes: "This is often the safest escape hatch during a difficult rebase.",
+            difficulty: "Intermediate",
+            risk: "Safe"
+          }
+        ]
+      },
+      {
+        id: "advanced",
+        title: "Advanced Git Commands",
+        description: "Powerful commands for diagnosis, alternate working trees, repository maintenance, and history surgery.",
+        items: [
+          {
+            command: "git bisect start",
+            does: "Begins a binary search through history to locate the commit that introduced a bug.",
+            when: "Use it when you know a bug exists now, know an earlier commit where it did not exist, and want Git to help narrow down the culprit.",
+            example: "git bisect start",
+            notes: "Typically followed by git bisect bad and git bisect good <commit> to guide the search.",
+            difficulty: "Advanced",
+            risk: "Safe"
+          },
+          {
+            command: "git worktree add ../hotfix hotfix-branch",
+            does: "Creates another working tree linked to the same repository, checked out to a different branch.",
+            when: "Use it when you want to work on multiple branches at the same time without repeatedly switching contexts.",
+            example: "git worktree add ../hotfix hotfix-branch",
+            notes: "Excellent for parallel feature and hotfix workflows.",
+            difficulty: "Advanced",
+            risk: "Safe"
+          },
+          {
+            command: "git sparse-checkout init --cone",
+            does: "Initializes sparse checkout mode so you can work with only part of a large repository.",
+            when: "Use it in monorepos or very large repositories where checking out everything is unnecessary.",
+            example: "git sparse-checkout init --cone",
+            notes: "Usually paired with git sparse-checkout set <paths>.",
+            difficulty: "Advanced",
+            risk: "Safe"
+          },
+          {
+            command: "git gc",
+            does: "Runs housekeeping to optimize the repository and clean up unnecessary files.",
+            when: "Use it occasionally for repository maintenance, especially after lots of rewrites or object churn.",
+            example: "git gc",
+            notes: "Git often runs maintenance automatically, so manual use is less common than it once was.",
+            difficulty: "Advanced",
+            risk: "Safe"
+          }
+        ]
+      },
+      {
+        id: "troubleshooting",
+        title: "Common Troubleshooting Commands",
+        description: "Recover from mistakes, inspect repository integrity, and fix common tracking or history issues.",
+        items: [
+          {
+            command: "git reflog",
+            does: "Shows a local history of where HEAD and branch references have pointed.",
+            when: "Use it when you need to recover from a bad reset, rebase, checkout, or other history-altering operation.",
+            example: "git reflog",
+            notes: "This is one of the most important recovery tools in Git. You can often recover \"lost\" commits from here.",
+            difficulty: "Intermediate",
+            risk: "Safe"
+          },
+          {
+            command: "git fsck",
+            does: "Checks the repository database for integrity problems and dangling objects.",
+            when: "Use it when diagnosing repository corruption or strange object-related issues.",
+            example: "git fsck",
+            notes: "This is mostly a diagnostic tool rather than a day-to-day workflow command.",
+            difficulty: "Advanced",
+            risk: "Safe"
+          },
+          {
+            command: "git rm -r --cached .",
+            does: "Removes all tracked files from the index without deleting them from disk.",
+            when: "Use it when you need Git to re-evaluate tracking, such as after fixing a .gitignore file.",
+            example: "git rm -r --cached .",
+            notes: "Usually followed by git add . and a new commit. Be careful, because this can stage a large amount of change.",
+            difficulty: "Advanced",
+            risk: "Caution"
+          },
+          {
+            command: "git ls-files",
+            does: "Lists files currently tracked by Git.",
+            when: "Use it when verifying what is actually under version control, especially during ignore-rule troubleshooting.",
+            example: "git ls-files",
+            notes: "Helpful when a file behaves differently from what you expect.",
+            difficulty: "Intermediate",
+            risk: "Safe"
+          }
+        ]
+      }
+    ];
+
+    const contentEl = document.getElementById("content");
+    const tocEl = document.getElementById("toc");
+    const statsEl = document.getElementById("stats");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearch");
+    const resultInfo = document.getElementById("resultInfo");
+
+    const flattenItems = guide.flatMap(section => section.items);
+    const totals = {
+      commands: flattenItems.length,
+      sections: guide.length,
+      destructive: flattenItems.filter(item => item.risk === "Destructive").length
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function badgeClass(label) {
+      return label.toLowerCase();
+    }
+
+    function renderStats() {
+      statsEl.innerHTML = `
+        <div class="stat">
+          <strong>${totals.commands}</strong>
+          <span>Commands</span>
+        </div>
+        <div class="stat">
+          <strong>${totals.sections}</strong>
+          <span>Categories</span>
+        </div>
+        <div class="stat">
+          <strong>${totals.destructive}</strong>
+          <span>High-risk commands</span>
+        </div>
+      `;
+    }
+
+    function filterGuide(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) return guide;
+
+      return guide
+        .map(section => {
+          const sectionText = [section.title, section.description].join(" ").toLowerCase();
+
+          const items = section.items.filter(item => {
+            const itemText = [
+              item.command,
+              item.does,
+              item.when,
+              item.example,
+              item.notes,
+              item.difficulty,
+              item.risk,
+              section.title,
+              section.description
+            ].join(" ").toLowerCase();
+
+            return itemText.includes(q) || sectionText.includes(q);
+          });
+
+          return { ...section, items };
+        })
+        .filter(section => section.items.length > 0);
+    }
+
+    function renderToc(sections) {
+      tocEl.innerHTML = sections.map(section => `
+        <a href="#${section.id}">
+          <span>${escapeHtml(section.title)}</span>
+          <span class="count">${section.items.length}</span>
+        </a>
+      `).join("");
+    }
+
+    function renderWarning(item) {
+      if (item.risk === "Destructive") {
+        return `<div class="warning"><strong>Warning:</strong> ${escapeHtml(item.notes)}</div>`;
+      }
+
+      if (item.risk === "Caution") {
+        return `<div class="warning caution"><strong>Important:</strong> ${escapeHtml(item.notes)}</div>`;
+      }
+
+      return "";
+    }
+
+    function renderGuide(sections) {
+      const visibleCount = sections.reduce((sum, section) => sum + section.items.length, 0);
+      resultInfo.textContent = `Showing ${visibleCount} of ${totals.commands} commands across ${sections.length} categories.`;
+
+      if (!sections.length) {
+        tocEl.innerHTML = "";
+        contentEl.innerHTML = `
+          <div class="empty">
+            <h3>No commands found</h3>
+            <p>Try searching for a shorter term like <code class="inline">push</code>, <code class="inline">undo</code>, or <code class="inline">branch</code>.</p>
+          </div>
+        `;
+        return;
+      }
+
+      renderToc(sections);
+
+      contentEl.innerHTML = sections.map((section, index) => `
+        <section class="section" id="${section.id}">
+          <div class="section-header">
+            <div class="section-label">Category ${index + 1}</div>
+            <h2 class="section-title">${escapeHtml(section.title)}</h2>
+            <p class="section-desc">${escapeHtml(section.description)}</p>
+          </div>
+
+          <div class="cards">
+            ${section.items.map(item => `
+              <article class="card">
+                <div class="badges">
+                  <span class="badge ${badgeClass(item.difficulty)}">${escapeHtml(item.difficulty)}</span>
+                  <span class="badge ${badgeClass(item.risk)}">${escapeHtml(item.risk)}</span>
+                </div>
+
+                <div class="command-wrap">
+                  <pre class="command"><code>${escapeHtml(item.command)}</code></pre>
+                  <button class="copy-btn" data-copy="${escapeHtml(item.command)}">Copy</button>
+                </div>
+
+                <div class="detail">
+                  <strong>What it does</strong>
+                  <p>${escapeHtml(item.does)}</p>
+                </div>
+
+                <div class="detail">
+                  <strong>When to use it</strong>
+                  <p>${escapeHtml(item.when)}</p>
+                </div>
+
+                <div class="detail">
+                  <strong>Example</strong>
+                  <p class="example">${escapeHtml(item.example)}</p>
+                </div>
+
+                ${item.risk === "Safe" ? `
+                  <div class="detail">
+                    <strong>Notes</strong>
+                    <p>${escapeHtml(item.notes)}</p>
+                  </div>
+                ` : ""}
+
+                ${renderWarning(item)}
+              </article>
+            `).join("")}
+          </div>
+        </section>
+      `).join("");
+    }
+
+    async function copyCommand(text, button) {
+      const original = button.textContent;
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const textarea = document.createElement("textarea");
+          textarea.value = text;
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand("copy");
+          textarea.remove();
+        }
+
+        button.textContent = "Copied";
+        button.classList.add("copied");
+      } catch (error) {
+        button.textContent = "Error";
+      }
+
+      setTimeout(() => {
+        button.textContent = original;
+        button.classList.remove("copied");
+      }, 1300);
+    }
+
+    function refresh() {
+      renderGuide(filterGuide(searchInput.value));
+    }
+
+    document.addEventListener("click", event => {
+      const button = event.target.closest(".copy-btn");
+      if (button) {
+        copyCommand(button.dataset.copy, button);
+      }
+    });
+
+    searchInput.addEventListener("input", refresh);
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      refresh();
+      searchInput.focus();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "/" && document.activeElement !== searchInput) {
+        event.preventDefault();
+        searchInput.focus();
+      }
+
+      if (event.key === "Escape" && document.activeElement === searchInput) {
+        searchInput.value = "";
+        refresh();
+        searchInput.blur();
+      }
+    });
+
+    renderStats();
+    renderGuide(guide);
+  </script>
+</body>
+</html>

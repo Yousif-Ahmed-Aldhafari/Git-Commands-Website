@@ -18,8 +18,24 @@
       </div>
 
       <div class="theme-toggle" role="group" aria-label="Choose color theme">
-        <button class="theme-btn active" id="lightThemeBtn" type="button">☀️ Light</button>
-        <button class="theme-btn" id="darkThemeBtn" type="button">🌙 Dark</button>
+        <button
+          class="theme-btn active"
+          id="lightThemeBtn"
+          type="button"
+          aria-pressed="true"
+          aria-label="Switch to light theme"
+        >
+          Light
+        </button>
+        <button
+          class="theme-btn"
+          id="darkThemeBtn"
+          type="button"
+          aria-pressed="false"
+          aria-label="Switch to dark theme"
+        >
+          Dark
+        </button>
       </div>
 
       <div class="side-note">
@@ -27,7 +43,7 @@
       </div>
 
       <div class="sidebar-title">Contents</div>
-      <nav id="toc" class="toc"></nav>
+      <nav id="toc" class="toc" aria-label="Guide table of contents"></nav>
 
       <div class="sidebar-title">Legend</div>
       <div class="legend">
@@ -40,7 +56,7 @@
       </div>
     </aside>
 
-    <main>
+    <main id="top">
       <header class="hero">
         <div class="eyebrow">Git Command Guide</div>
         <h1>Complete Git Commands Reference</h1>
@@ -52,14 +68,37 @@
 
         <div class="toolbar">
           <div class="search-wrap">
-            <span class="search-icon">⌕</span>
-            <input id="searchInput" class="search" type="search" placeholder="Search commands, examples, risk level, or category..." />
+            <span class="search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" focusable="false" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M10.5 3a7.5 7.5 0 1 1 4.72 13.33l4.22 4.23a1 1 0 0 1-1.41 1.41l-4.23-4.22A7.5 7.5 0 0 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"
+                />
+              </svg>
+            </span>
+            <input
+              id="searchInput"
+              class="search"
+              type="search"
+              aria-label="Search Git commands"
+              placeholder="Search commands, examples, risk level, or category..."
+            />
           </div>
-          <button class="button" id="clearSearch">Clear</button>
+          <button class="button" id="clearSearch" type="button" aria-label="Clear search text">Clear search</button>
         </div>
-
+        <div class="filter-panel">
+          <div class="filter-title">Quick Filters</div>
+          <div id="filterButtons" class="filter-chips" role="group" aria-label="Filter by difficulty and risk">
+            <button class="filter-btn beginner" type="button" data-filter="Beginner" aria-pressed="false">Beginner</button>
+            <button class="filter-btn intermediate" type="button" data-filter="Intermediate" aria-pressed="false">Intermediate</button>
+            <button class="filter-btn advanced" type="button" data-filter="Advanced" aria-pressed="false">Advanced</button>
+            <button class="filter-btn safe" type="button" data-filter="Safe" aria-pressed="false">Safe</button>
+            <button class="filter-btn caution" type="button" data-filter="Caution" aria-pressed="false">Caution</button>
+            <button class="filter-btn destructive" type="button" data-filter="Destructive" aria-pressed="false">Destructive</button>
+          </div>
+        </div>
         <div class="result-row">
-          <span id="resultInfo">Loading guide...</span>
+          <span id="resultInfo" role="status" aria-live="polite">Loading guide...</span>
           <div class="quick-tags">
             <span>Offline HTML</span>
             <span>Copy commands</span>
@@ -68,9 +107,16 @@
             <span>Responsive</span>
           </div>
         </div>
+        <div class="summary-row">
+          <div id="activeSummary" class="active-summary" role="status" aria-live="polite"></div>
+          <div class="summary-actions">
+            <button class="button button-soft" id="clearFilters" type="button" aria-label="Clear active filters">Clear filters</button>
+            <button class="button button-soft" id="expandCollapseAll" type="button" aria-pressed="false">Collapse all sections</button>
+          </div>
+        </div>
       </header>
 
-      <div id="content" class="content"></div>
+      <div id="content" class="content" aria-live="polite"></div>
 
       <footer class="footer-note">
         <strong>Best practice:</strong>
@@ -81,7 +127,8 @@
       </footer>
     </main>
   </div>
-
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">Top</button>
+  <div class="sr-only" id="srAnnouncer" aria-live="polite" aria-atomic="true"></div>
   <script>
     const lightThemeBtn = document.getElementById("lightThemeBtn");
     const darkThemeBtn = document.getElementById("darkThemeBtn");
@@ -92,6 +139,8 @@
       localStorage.setItem("gitGuideTheme", theme);
       lightThemeBtn.classList.toggle("active", theme === "light");
       darkThemeBtn.classList.toggle("active", theme === "dark");
+      lightThemeBtn.setAttribute("aria-pressed", String(theme === "light"));
+      darkThemeBtn.setAttribute("aria-pressed", String(theme === "dark"));
     }
 
     lightThemeBtn.addEventListener("click", () => setTheme("light"));
@@ -1183,7 +1232,14 @@
     const statsEl = document.getElementById("stats");
     const searchInput = document.getElementById("searchInput");
     const clearSearchBtn = document.getElementById("clearSearch");
+    const clearFiltersBtn = document.getElementById("clearFilters");
+    const collapseAllBtn = document.getElementById("expandCollapseAll");
+    const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
     const resultInfo = document.getElementById("resultInfo");
+    const activeSummaryEl = document.getElementById("activeSummary");
+    const backToTopBtn = document.getElementById("backToTop");
+    const srAnnouncer = document.getElementById("srAnnouncer");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const flattenItems = guide.flatMap(section => section.items);
     const totals = {
@@ -1191,6 +1247,26 @@
       sections: guide.length,
       destructive: flattenItems.filter(item => item.risk === "Destructive").length
     };
+
+    const filterOrder = ["beginner", "intermediate", "advanced", "safe", "caution", "destructive"];
+    const difficultyFilterSet = new Set(["beginner", "intermediate", "advanced"]);
+    const riskFilterSet = new Set(["safe", "caution", "destructive"]);
+    const activeFilters = new Set();
+    const collapsedSections = new Set();
+
+    function normalizeLabel(label) {
+      return String(label || "").trim().toLowerCase();
+    }
+
+    function toDisplayLabel(label) {
+      const normalized = normalizeLabel(label);
+      if (!normalized) return "";
+      return normalized[0].toUpperCase() + normalized.slice(1);
+    }
+
+    function getVisibleCount(sections) {
+      return sections.reduce((sum, section) => sum + section.items.length, 0);
+    }
 
     function escapeHtml(str) {
       return String(str)
@@ -1202,7 +1278,20 @@
     }
 
     function badgeClass(label) {
-      return label.toLowerCase();
+      return normalizeLabel(label);
+    }
+
+    function getActiveFilterGroups() {
+      const selectedDifficulties = [...activeFilters].filter(filter => difficultyFilterSet.has(filter));
+      const selectedRisks = [...activeFilters].filter(filter => riskFilterSet.has(filter));
+      return { selectedDifficulties, selectedRisks };
+    }
+
+    function itemMatchesFilters(item) {
+      const { selectedDifficulties, selectedRisks } = getActiveFilterGroups();
+      const difficultyMatch = !selectedDifficulties.length || selectedDifficulties.includes(normalizeLabel(item.difficulty));
+      const riskMatch = !selectedRisks.length || selectedRisks.includes(normalizeLabel(item.risk));
+      return difficultyMatch && riskMatch;
     }
 
     function renderStats() {
@@ -1223,8 +1312,8 @@
     }
 
     function filterGuide(query) {
-      const q = query.trim().toLowerCase();
-      if (!q) return guide;
+      const q = normalizeLabel(query);
+      const hasQuery = Boolean(q);
 
       return guide
         .map(section => {
@@ -1243,7 +1332,8 @@
               section.description
             ].join(" ").toLowerCase();
 
-            return itemText.includes(q) || sectionText.includes(q);
+            const searchMatch = !hasQuery || itemText.includes(q) || sectionText.includes(q);
+            return searchMatch && itemMatchesFilters(item);
           });
 
           return { ...section, items };
@@ -1253,7 +1343,7 @@
 
     function renderToc(sections) {
       tocEl.innerHTML = sections.map(section => `
-        <a href="#${section.id}">
+        <a href="#${section.id}" class="${collapsedSections.has(section.id) ? "is-collapsed" : ""}">
           <span>${escapeHtml(section.title)}</span>
           <span class="count">${section.items.length}</span>
         </a>
@@ -1272,16 +1362,94 @@
       return "";
     }
 
-    function renderGuide(sections) {
-      const visibleCount = sections.reduce((sum, section) => sum + section.items.length, 0);
-      resultInfo.textContent = `Showing ${visibleCount} of ${totals.commands} commands across ${sections.length} categories.`;
+    function syncFilterButtons() {
+      filterButtons.forEach(button => {
+        const filter = normalizeLabel(button.dataset.filter);
+        const isActive = activeFilters.has(filter);
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+      });
+
+      clearFiltersBtn.disabled = activeFilters.size === 0;
+    }
+
+    function renderActiveSummary(query, visibleCount, sectionCount) {
+      const trimmedQuery = query.trim();
+      const activeFilterLabels = filterOrder
+        .filter(filter => activeFilters.has(filter))
+        .map(toDisplayLabel);
+
+      const chips = [];
+      if (trimmedQuery) {
+        chips.push(`<span class="summary-chip query-chip">Search: ${escapeHtml(trimmedQuery)}</span>`);
+      }
+
+      if (activeFilterLabels.length) {
+        activeFilterLabels.forEach(label => {
+          chips.push(`<span class="summary-chip">${escapeHtml(label)}</span>`);
+        });
+      }
+
+      if (!chips.length) {
+        chips.push(`<span class="summary-chip muted">No search or filters active</span>`);
+      }
+
+      activeSummaryEl.innerHTML = `
+        <span class="summary-label">Active Context</span>
+        <div class="summary-values">${chips.join("")}</div>
+        <span class="summary-count">${visibleCount} result${visibleCount === 1 ? "" : "s"} in ${sectionCount} categor${sectionCount === 1 ? "y" : "ies"}</span>
+      `;
+    }
+
+    function syncCollapseAllButton(sections) {
+      const allCollapsed = sections.length > 0 && sections.every(section => collapsedSections.has(section.id));
+      collapseAllBtn.textContent = allCollapsed ? "Expand all sections" : "Collapse all sections";
+      collapseAllBtn.setAttribute("aria-pressed", String(allCollapsed));
+      collapseAllBtn.disabled = sections.length === 0;
+    }
+
+    function renderSectionToggle(sectionId, isCollapsed) {
+      const buttonText = isCollapsed ? "Expand section" : "Collapse section";
+      const expanded = !isCollapsed;
+      return `
+        <button
+          class="collapse-btn"
+          type="button"
+          data-section-toggle="${sectionId}"
+          aria-controls="${sectionId}-cards"
+          aria-expanded="${expanded}"
+        >
+          ${buttonText}
+        </button>
+      `;
+    }
+
+    function renderGuide(sections, query) {
+      const visibleCount = getVisibleCount(sections);
+      const trimmedQuery = query.trim();
+      const activeFilterCount = activeFilters.size;
+      const searchSuffix = trimmedQuery ? ` for "${trimmedQuery}"` : "";
+      const filterSuffix = activeFilterCount ? ` with ${activeFilterCount} filter${activeFilterCount === 1 ? "" : "s"} active` : "";
+
+      resultInfo.textContent = `Showing ${visibleCount} of ${totals.commands} commands across ${sections.length} of ${totals.sections} categories${searchSuffix}${filterSuffix}.`;
+      renderActiveSummary(query, visibleCount, sections.length);
+      syncCollapseAllButton(sections);
 
       if (!sections.length) {
+        const activeFilterLabels = filterOrder
+          .filter(filter => activeFilters.has(filter))
+          .map(toDisplayLabel);
+        const activeFiltersText = activeFilterLabels.length
+          ? activeFilterLabels.map(label => `<code class="inline">${escapeHtml(label)}</code>`).join(", ")
+          : "none";
+
         tocEl.innerHTML = "";
         contentEl.innerHTML = `
           <div class="empty">
-            <h3>No commands found</h3>
-            <p>Try searching for a shorter term like <code class="inline">push</code>, <code class="inline">undo</code>, or <code class="inline">branch</code>.</p>
+            <h3>No matching commands</h3>
+            <p>No results for <code class="inline">${escapeHtml(trimmedQuery || "current query")}</code> with active filters: ${activeFiltersText}.</p>
+            <p>Try a broader search like <code class="inline">push</code>, <code class="inline">reset</code>, or <code class="inline">branch</code>.</p>
+            <button class="button button-soft empty-action" id="resetViewBtn" type="button">Reset search and filters</button>
           </div>
         `;
         return;
@@ -1289,59 +1457,84 @@
 
       renderToc(sections);
 
-      contentEl.innerHTML = sections.map((section, index) => `
-        <section class="section" id="${section.id}">
-          <div class="section-header">
-            <div class="section-label">Category ${index + 1}</div>
-            <h2 class="section-title">${escapeHtml(section.title)}</h2>
-            <p class="section-desc">${escapeHtml(section.description)}</p>
-          </div>
+      contentEl.innerHTML = sections.map((section, index) => {
+        const isCollapsed = collapsedSections.has(section.id);
+        return `
+          <section class="section ${isCollapsed ? "is-collapsed" : ""}" id="${section.id}">
+            <div class="section-header">
+              <div class="section-heading">
+                <div class="section-label">Category ${index + 1}</div>
+                <h2 class="section-title">${escapeHtml(section.title)}</h2>
+                <p class="section-desc">${escapeHtml(section.description)}</p>
+              </div>
+              ${renderSectionToggle(section.id, isCollapsed)}
+            </div>
 
-          <div class="cards">
-            ${section.items.map(item => `
-              <article class="card">
-                <div class="badges">
-                  <span class="badge ${badgeClass(item.difficulty)}">${escapeHtml(item.difficulty)}</span>
-                  <span class="badge ${badgeClass(item.risk)}">${escapeHtml(item.risk)}</span>
-                </div>
-
-                <div class="command-wrap">
-                  <pre class="command"><code>${escapeHtml(item.command)}</code></pre>
-                  <button class="copy-btn" data-copy="${escapeHtml(item.command)}">Copy</button>
-                </div>
-
-                <div class="detail">
-                  <strong>What it does</strong>
-                  <p>${escapeHtml(item.does)}</p>
-                </div>
-
-                <div class="detail">
-                  <strong>When to use it</strong>
-                  <p>${escapeHtml(item.when)}</p>
-                </div>
-
-                <div class="detail">
-                  <strong>Example</strong>
-                  <p class="example">${escapeHtml(item.example)}</p>
-                </div>
-
-                ${item.risk === "Safe" ? `
-                  <div class="detail">
-                    <strong>Notes</strong>
-                    <p>${escapeHtml(item.notes)}</p>
+            <div class="cards" id="${section.id}-cards">
+              ${section.items.map((item, itemIndex) => `
+                <article class="card">
+                  <div class="card-top">
+                    <div class="badges">
+                      <span class="badge ${badgeClass(item.difficulty)}">${escapeHtml(item.difficulty)}</span>
+                      <span class="badge ${badgeClass(item.risk)}">${escapeHtml(item.risk)}</span>
+                    </div>
+                    <span class="card-index">#${itemIndex + 1}</span>
                   </div>
-                ` : ""}
 
-                ${renderWarning(item)}
-              </article>
-            `).join("")}
-          </div>
-        </section>
-      `).join("");
+                  <div class="command-wrap">
+                    <pre class="command"><code>${escapeHtml(item.command)}</code></pre>
+                    <button
+                      class="copy-btn"
+                      data-copy="${escapeHtml(item.command)}"
+                      data-default-label="Copy"
+                      aria-label="Copy command to clipboard"
+                    >
+                      Copy
+                    </button>
+                  </div>
+
+                  <div class="detail">
+                    <strong>What it does</strong>
+                    <p>${escapeHtml(item.does)}</p>
+                  </div>
+
+                  <div class="detail">
+                    <strong>When to use it</strong>
+                    <p>${escapeHtml(item.when)}</p>
+                  </div>
+
+                  <div class="detail">
+                    <strong>Example</strong>
+                    <p class="example">${escapeHtml(item.example)}</p>
+                  </div>
+
+                  ${item.risk === "Safe" ? `
+                    <div class="detail">
+                      <strong>Notes</strong>
+                      <p>${escapeHtml(item.notes)}</p>
+                    </div>
+                  ` : ""}
+
+                  ${renderWarning(item)}
+                </article>
+              `).join("")}
+            </div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    function announce(message) {
+      srAnnouncer.textContent = "";
+      setTimeout(() => {
+        srAnnouncer.textContent = message;
+      }, 30);
     }
 
     async function copyCommand(text, button) {
-      const original = button.textContent;
+      const originalLabel = button.dataset.defaultLabel || "Copy";
+      const originalAria = button.getAttribute("aria-label") || "Copy command to clipboard";
+      button.disabled = true;
 
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1357,24 +1550,79 @@
 
         button.textContent = "Copied";
         button.classList.add("copied");
+        button.classList.remove("error");
+        button.setAttribute("aria-label", "Command copied to clipboard");
+        announce("Command copied to clipboard.");
       } catch (error) {
-        button.textContent = "Error";
+        button.textContent = "Copy failed";
+        button.classList.add("error");
+        button.classList.remove("copied");
+        button.setAttribute("aria-label", "Copy failed. Try selecting and copying manually.");
+        announce("Copy failed. Try selecting and copying manually.");
       }
 
       setTimeout(() => {
-        button.textContent = original;
-        button.classList.remove("copied");
-      }, 1300);
+        button.textContent = originalLabel;
+        button.classList.remove("copied", "error");
+        button.disabled = false;
+        button.setAttribute("aria-label", originalAria);
+      }, 1400);
     }
 
     function refresh() {
-      renderGuide(filterGuide(searchInput.value));
+      const filteredSections = filterGuide(searchInput.value);
+      syncFilterButtons();
+      renderGuide(filteredSections, searchInput.value);
+    }
+
+    function updateBackToTop() {
+      backToTopBtn.classList.toggle("visible", window.scrollY > 480);
+    }
+
+    function clearAllFilters() {
+      if (!activeFilters.size) return;
+      activeFilters.clear();
+      refresh();
+      announce("Filters cleared.");
     }
 
     document.addEventListener("click", event => {
-      const button = event.target.closest(".copy-btn");
-      if (button) {
-        copyCommand(button.dataset.copy, button);
+      const copyButton = event.target.closest(".copy-btn");
+      if (copyButton) {
+        copyCommand(copyButton.dataset.copy, copyButton);
+        return;
+      }
+
+      const filterButton = event.target.closest(".filter-btn");
+      if (filterButton) {
+        const key = normalizeLabel(filterButton.dataset.filter);
+        if (activeFilters.has(key)) {
+          activeFilters.delete(key);
+        } else {
+          activeFilters.add(key);
+        }
+        refresh();
+        return;
+      }
+
+      const sectionToggle = event.target.closest("[data-section-toggle]");
+      if (sectionToggle) {
+        const sectionId = sectionToggle.dataset.sectionToggle;
+        if (collapsedSections.has(sectionId)) {
+          collapsedSections.delete(sectionId);
+        } else {
+          collapsedSections.add(sectionId);
+        }
+        refresh();
+        return;
+      }
+
+      const resetViewBtn = event.target.closest("#resetViewBtn");
+      if (resetViewBtn) {
+        searchInput.value = "";
+        activeFilters.clear();
+        refresh();
+        searchInput.focus();
       }
     });
 
@@ -1384,12 +1632,50 @@
       searchInput.value = "";
       refresh();
       searchInput.focus();
+      announce("Search cleared.");
     });
+
+    clearFiltersBtn.addEventListener("click", clearAllFilters);
+
+    collapseAllBtn.addEventListener("click", () => {
+      const visibleSections = filterGuide(searchInput.value);
+      if (!visibleSections.length) return;
+
+      const allCollapsed = visibleSections.every(section => collapsedSections.has(section.id));
+      visibleSections.forEach(section => {
+        if (allCollapsed) {
+          collapsedSections.delete(section.id);
+        } else {
+          collapsedSections.add(section.id);
+        }
+      });
+
+      refresh();
+    });
+
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion.matches ? "auto" : "smooth"
+      });
+    });
+
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
 
     document.addEventListener("keydown", event => {
       if (event.key === "/" && document.activeElement !== searchInput) {
-        event.preventDefault();
-        searchInput.focus();
+        const activeEl = document.activeElement;
+        const isTypingTarget = activeEl && (
+          activeEl.tagName === "INPUT" ||
+          activeEl.tagName === "TEXTAREA" ||
+          activeEl.tagName === "SELECT" ||
+          activeEl.isContentEditable
+        );
+
+        if (!isTypingTarget) {
+          event.preventDefault();
+          searchInput.focus();
+        }
       }
 
       if (event.key === "Escape" && document.activeElement === searchInput) {
@@ -1400,7 +1686,8 @@
     });
 
     renderStats();
-    renderGuide(guide);
+    refresh();
+    updateBackToTop();
   </script>
 </body>
 </html>

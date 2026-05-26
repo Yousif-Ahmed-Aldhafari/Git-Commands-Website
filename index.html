@@ -6,7 +6,7 @@
   <title>Git Commands Reference Guide | Searchable Git Cheat Sheet</title>
   <meta
     name="description"
-    content="A clean, searchable Git commands reference guide with examples, risk labels, copy buttons, dark mode, and beginner-friendly workflows for Git and GitHub."
+    content="Master Git faster with a searchable, animated Git commands reference guide featuring examples, workflows, risk labels, copy buttons, and dark mode."
   />
   <meta
     name="keywords"
@@ -25,7 +25,7 @@
   <meta property="og:title" content="Git Commands Reference Guide | Searchable Git Cheat Sheet" />
   <meta
     property="og:description"
-    content="A clean, searchable Git commands reference guide with examples, risk labels, copy buttons, dark mode, and beginner-friendly workflows for Git and GitHub."
+    content="Master Git faster with a searchable, animated Git commands reference guide featuring examples, workflows, risk labels, copy buttons, and dark mode."
   />
   <meta property="og:url" content="https://yousif-ahmed-aldhafari.github.io/Git-Commands-Website/" />
   <meta property="og:image" content="https://yousif-ahmed-aldhafari.github.io/Git-Commands-Website/social-preview.png" />
@@ -36,7 +36,7 @@
   <meta name="twitter:title" content="Git Commands Reference Guide | Searchable Git Cheat Sheet" />
   <meta
     name="twitter:description"
-    content="A clean, searchable Git commands reference guide with examples, risk labels, copy buttons, dark mode, and beginner-friendly workflows for Git and GitHub."
+    content="Master Git faster with a searchable, animated Git commands reference guide featuring examples, workflows, risk labels, copy buttons, and dark mode."
   />
   <meta name="twitter:image" content="https://yousif-ahmed-aldhafari.github.io/Git-Commands-Website/social-preview.png" />
   <!-- TODO: Create social-preview.png at the repository root for Twitter/X previews. -->
@@ -48,7 +48,7 @@
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "Git Commands Reference Guide",
-      "description": "A clean, searchable Git commands reference guide with examples, risk labels, copy buttons, dark mode, and beginner-friendly workflows for Git and GitHub.",
+      "description": "Master Git faster with a searchable, animated Git commands reference guide featuring examples, workflows, risk labels, copy buttons, and dark mode.",
       "url": "https://yousif-ahmed-aldhafari.github.io/Git-Commands-Website/",
       "author": {
         "@type": "Person",
@@ -61,6 +61,165 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true">
+    <span id="scrollProgressBar"></span>
+  </div>
+  <header class="top-header" id="home">
+    <nav class="top-nav" aria-label="Primary">
+      <a class="nav-brand" href="#home">
+        <span class="nav-brand-mark">G</span>
+        <span>Git Commands Reference Guide</span>
+      </a>
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="navMenu"
+        aria-label="Toggle navigation menu"
+      >
+        Menu
+      </button>
+      <div class="nav-menu" id="navMenu">
+        <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#how-it-works">How It Works</a>
+        <a class="nav-link" href="#command-reference">Commands</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a
+          class="nav-link nav-github"
+          href="https://github.com/Yousif-Ahmed-Aldhafari/Git-Commands-Website"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+        <div class="theme-toggle nav-theme-toggle" role="group" aria-label="Choose color theme">
+          <button
+            class="theme-btn active"
+            id="navLightThemeBtn"
+            type="button"
+            aria-pressed="true"
+            aria-label="Switch to light theme"
+          >
+            Light
+          </button>
+          <button
+            class="theme-btn"
+            id="navDarkThemeBtn"
+            type="button"
+            aria-pressed="false"
+            aria-label="Switch to dark theme"
+          >
+            Dark
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="landing-home reveal-block">
+    <div class="landing-home-grid">
+      <div>
+        <div class="eyebrow landing-eyebrow">Premium Developer Reference</div>
+        <h1 class="landing-title">Master Git Commands Faster</h1>
+        <p class="landing-subtitle">
+          Master Git faster with a searchable, animated Git commands reference guide featuring examples, workflows, risk labels, copy buttons, and dark mode.
+        </p>
+        <div class="hero-actions">
+          <a class="button hero-cta" href="#command-reference">Explore Commands</a>
+          <a
+            class="button button-soft hero-cta-soft"
+            href="https://github.com/Yousif-Ahmed-Aldhafari/Git-Commands-Website"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View on GitHub
+          </a>
+        </div>
+
+        <div class="stats landing-stats" id="landingStats"></div>
+      </div>
+      <div class="landing-terminal" aria-hidden="true">
+        <div class="terminal-bar">
+          <span></span><span></span><span></span>
+        </div>
+        <pre><code><span class="terminal-prompt">$</span> <span id="heroTypingLine">git status</span></code></pre>
+      </div>
+    </div>
+
+    <div class="landing-highlights">
+      <article class="highlight-card reveal-block">
+        <h3>Searchable command library</h3>
+        <p>Find Git commands instantly by action, workflow stage, risk level, or difficulty.</p>
+      </article>
+      <article class="highlight-card reveal-block">
+        <h3>Risk-first guidance</h3>
+        <p>Clear labels for safe, caution, and destructive commands before you run them.</p>
+      </article>
+      <article class="highlight-card reveal-block">
+        <h3>Static and offline-friendly</h3>
+        <p>Runs anywhere as a simple HTML, CSS, and JavaScript project with no build step.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="features" class="content-section reveal-block">
+    <div class="section-kicker">Features</div>
+    <h2 class="content-title">Built to be practical, fast, and safe for real workflows</h2>
+    <div class="feature-grid">
+      <article class="feature-card reveal-block">
+        <h3>Searchable command library</h3>
+        <p>Quickly locate commands by text search and category context.</p>
+      </article>
+      <article class="feature-card reveal-block">
+        <h3>Beginner-friendly workflows</h3>
+        <p>Understand not just the command, but when and why to use it.</p>
+      </article>
+      <article class="feature-card reveal-block">
+        <h3>Risk labels and warnings</h3>
+        <p>Destructive actions are marked clearly so you can avoid accidents.</p>
+      </article>
+      <article class="feature-card reveal-block">
+        <h3>One-click copy</h3>
+        <p>Copy command snippets instantly with accessible feedback.</p>
+      </article>
+      <article class="feature-card reveal-block">
+        <h3>Dark mode ready</h3>
+        <p>Switch themes for comfortable use in daytime and nighttime sessions.</p>
+      </article>
+      <article class="feature-card reveal-block">
+        <h3>Offline static site</h3>
+        <p>No external dependencies, build tools, or runtime servers required.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="content-section reveal-block">
+    <div class="section-kicker">How It Works</div>
+    <h2 class="content-title">Learn a command, copy it, and apply it safely</h2>
+    <div class="steps-grid">
+      <article class="step-card reveal-block"><strong>1.</strong><p>Search a command.</p></article>
+      <article class="step-card reveal-block"><strong>2.</strong><p>Read what it does and when to use it.</p></article>
+      <article class="step-card reveal-block"><strong>3.</strong><p>Copy the example with one click.</p></article>
+      <article class="step-card reveal-block"><strong>4.</strong><p>Follow safety notes before high-risk actions.</p></article>
+    </div>
+  </section>
+
+  <section id="workflow-preview" class="content-section reveal-block">
+    <div class="section-kicker">Workflow Preview</div>
+    <h2 class="content-title">A clean Git flow from local project to safe merge</h2>
+    <div class="workflow-line">
+      <article class="workflow-step reveal-block"><h3>Create project</h3><p>Start with a folder and clear project structure.</p></article>
+      <article class="workflow-step reveal-block"><h3>Initialize Git</h3><p>Run <code class="inline">git init</code> and create your first commit.</p></article>
+      <article class="workflow-step reveal-block"><h3>Commit changes</h3><p>Stage intentionally and write descriptive commit messages.</p></article>
+      <article class="workflow-step reveal-block"><h3>Push to GitHub</h3><p>Link remote origin and publish your branch safely.</p></article>
+      <article class="workflow-step reveal-block"><h3>Create branch</h3><p>Work in feature branches to protect your main branch.</p></article>
+      <article class="workflow-step reveal-block"><h3>Merge safely</h3><p>Review changes, resolve conflicts, and merge with confidence.</p></article>
+    </div>
+  </section>
+
+  <section id="command-reference" class="command-reference-section">
   <div class="page">
     <aside class="sidebar">
       <div class="brand">
@@ -112,11 +271,29 @@
 
     <main id="top">
       <header class="hero">
+        <div class="hero-visual" aria-hidden="true">
+          <span class="hero-orb hero-orb-a"></span>
+          <span class="hero-orb hero-orb-b"></span>
+          <span class="hero-orb hero-orb-c"></span>
+          <span class="hero-grid"></span>
+        </div>
         <div class="eyebrow">Git Command Guide</div>
-        <h1>Complete Git Commands Reference</h1>
+        <h2 class="command-hero-title">Complete Git Commands Reference</h2>
         <p class="lead">
           A clean, practical reference for common and advanced Git commands, including full setup and safe-branch editing flows, examples, usage notes, risk labels, and copy buttons.
         </p>
+
+        <div class="hero-actions">
+          <a class="button hero-cta" href="#command-reference">Explore Commands</a>
+          <a
+            class="button button-soft hero-cta-soft"
+            href="https://github.com/Yousif-Ahmed-Aldhafari/Git-Commands-Website"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View on GitHub
+          </a>
+        </div>
 
         <div class="stats" id="stats"></div>
 
@@ -181,24 +358,70 @@
       </footer>
     </main>
   </div>
+  </section>
+
+  <section id="faq" class="content-section faq-section reveal-block">
+    <div class="section-kicker">FAQ</div>
+    <h2 class="content-title">Frequently asked questions</h2>
+    <div class="faq-grid">
+      <details class="faq-item reveal-block" open>
+        <summary>Is this guide free?</summary>
+        <p>Yes. The entire guide is free to use and built as an open static website.</p>
+      </details>
+      <details class="faq-item reveal-block">
+        <summary>Does it work offline?</summary>
+        <p>Yes. Open <code class="inline">index.html</code> directly and the site works without a backend.</p>
+      </details>
+      <details class="faq-item reveal-block">
+        <summary>Can beginners use it?</summary>
+        <p>Absolutely. Commands include beginner-friendly explanations and examples.</p>
+      </details>
+      <details class="faq-item reveal-block">
+        <summary>Are destructive commands labeled?</summary>
+        <p>Yes. Risk levels include Safe, Caution, and Destructive labels with warning notes.</p>
+      </details>
+      <details class="faq-item reveal-block">
+        <summary>Can I contribute?</summary>
+        <p>Yes. See <a href="CONTRIBUTING.md">CONTRIBUTING.md</a> for contribution guidelines.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>Git Commands Reference Guide - static, fast, and built for practical Git workflows.</p>
+    <a href="https://github.com/Yousif-Ahmed-Aldhafari/Git-Commands-Website" target="_blank" rel="noopener noreferrer">
+      View repository on GitHub
+    </a>
+  </footer>
+
   <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">Top</button>
   <div class="sr-only" id="srAnnouncer" aria-live="polite" aria-atomic="true"></div>
   <script>
     const lightThemeBtn = document.getElementById("lightThemeBtn");
     const darkThemeBtn = document.getElementById("darkThemeBtn");
+    const navLightThemeBtn = document.getElementById("navLightThemeBtn");
+    const navDarkThemeBtn = document.getElementById("navDarkThemeBtn");
     const savedTheme = localStorage.getItem("gitGuideTheme") || "light";
+    const themeButtonPairs = [
+      [lightThemeBtn, darkThemeBtn],
+      [navLightThemeBtn, navDarkThemeBtn]
+    ].filter(([lightBtn, darkBtn]) => lightBtn && darkBtn);
 
     function setTheme(theme) {
       document.documentElement.dataset.theme = theme;
       localStorage.setItem("gitGuideTheme", theme);
-      lightThemeBtn.classList.toggle("active", theme === "light");
-      darkThemeBtn.classList.toggle("active", theme === "dark");
-      lightThemeBtn.setAttribute("aria-pressed", String(theme === "light"));
-      darkThemeBtn.setAttribute("aria-pressed", String(theme === "dark"));
+      themeButtonPairs.forEach(([lightBtn, darkBtn]) => {
+        lightBtn.classList.toggle("active", theme === "light");
+        darkBtn.classList.toggle("active", theme === "dark");
+        lightBtn.setAttribute("aria-pressed", String(theme === "light"));
+        darkBtn.setAttribute("aria-pressed", String(theme === "dark"));
+      });
     }
 
-    lightThemeBtn.addEventListener("click", () => setTheme("light"));
-    darkThemeBtn.addEventListener("click", () => setTheme("dark"));
+    themeButtonPairs.forEach(([lightBtn, darkBtn]) => {
+      lightBtn.addEventListener("click", () => setTheme("light"));
+      darkBtn.addEventListener("click", () => setTheme("dark"));
+    });
     setTheme(savedTheme);
 
     const guide = [
@@ -1284,6 +1507,7 @@
     const contentEl = document.getElementById("content");
     const tocEl = document.getElementById("toc");
     const statsEl = document.getElementById("stats");
+    const landingStatsEl = document.getElementById("landingStats");
     const searchInput = document.getElementById("searchInput");
     const clearSearchBtn = document.getElementById("clearSearch");
     const clearFiltersBtn = document.getElementById("clearFilters");
@@ -1292,6 +1516,11 @@
     const resultInfo = document.getElementById("resultInfo");
     const activeSummaryEl = document.getElementById("activeSummary");
     const backToTopBtn = document.getElementById("backToTop");
+    const scrollProgressBar = document.getElementById("scrollProgressBar");
+    const navToggleBtn = document.getElementById("navToggle");
+    const navMenu = document.getElementById("navMenu");
+    const navAnchorLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
+    const heroTypingLine = document.getElementById("heroTypingLine");
     const srAnnouncer = document.getElementById("srAnnouncer");
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -1307,6 +1536,9 @@
     const riskFilterSet = new Set(["safe", "caution", "destructive"]);
     const activeFilters = new Set();
     const collapsedSections = new Set();
+    let revealObserver = null;
+    let statsAnimated = false;
+    let scrollTicking = false;
 
     function normalizeLabel(label) {
       return String(label || "").trim().toLowerCase();
@@ -1322,6 +1554,10 @@
       return sections.reduce((sum, section) => sum + section.items.length, 0);
     }
 
+    function motionReduced() {
+      return prefersReducedMotion.matches;
+    }
+
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, "&amp;")
@@ -1333,6 +1569,18 @@
 
     function badgeClass(label) {
       return normalizeLabel(label);
+    }
+
+    function difficultySymbol(level) {
+      if (level === "Advanced") return "[A]";
+      if (level === "Intermediate") return "[I]";
+      return "[B]";
+    }
+
+    function riskSymbol(risk) {
+      if (risk === "Destructive") return "!!";
+      if (risk === "Caution") return "!";
+      return "OK";
     }
 
     function getActiveFilterGroups() {
@@ -1349,20 +1597,24 @@
     }
 
     function renderStats() {
-      statsEl.innerHTML = `
+      const statsMarkup = `
         <div class="stat">
-          <strong>${totals.commands}</strong>
+          <strong data-count-to="${totals.commands}">${totals.commands}</strong>
           <span>Commands</span>
         </div>
         <div class="stat">
-          <strong>${totals.sections}</strong>
+          <strong data-count-to="${totals.sections}">${totals.sections}</strong>
           <span>Categories</span>
         </div>
         <div class="stat">
-          <strong>${totals.destructive}</strong>
+          <strong data-count-to="${totals.destructive}">${totals.destructive}</strong>
           <span>High-risk commands</span>
         </div>
       `;
+      statsEl.innerHTML = statsMarkup;
+      if (landingStatsEl) {
+        landingStatsEl.innerHTML = statsMarkup;
+      }
     }
 
     function filterGuide(query) {
@@ -1514,7 +1766,7 @@
       contentEl.innerHTML = sections.map((section, index) => {
         const isCollapsed = collapsedSections.has(section.id);
         return `
-          <section class="section ${isCollapsed ? "is-collapsed" : ""}" id="${section.id}">
+          <section class="section reveal-section ${isCollapsed ? "is-collapsed" : ""}" id="${section.id}">
             <div class="section-header">
               <div class="section-heading">
                 <div class="section-label">Category ${index + 1}</div>
@@ -1526,11 +1778,17 @@
 
             <div class="cards" id="${section.id}-cards">
               ${section.items.map((item, itemIndex) => `
-                <article class="card">
+                <article class="card reveal-card" data-risk="${badgeClass(item.risk)}">
                   <div class="card-top">
                     <div class="badges">
-                      <span class="badge ${badgeClass(item.difficulty)}">${escapeHtml(item.difficulty)}</span>
-                      <span class="badge ${badgeClass(item.risk)}">${escapeHtml(item.risk)}</span>
+                      <span class="badge difficulty-badge ${badgeClass(item.difficulty)}">
+                        <span class="badge-symbol" aria-hidden="true">${difficultySymbol(item.difficulty)}</span>
+                        ${escapeHtml(item.difficulty)}
+                      </span>
+                      <span class="badge risk-badge ${badgeClass(item.risk)}" aria-label="Risk level ${escapeHtml(item.risk)}">
+                        <span class="badge-symbol" aria-hidden="true">${riskSymbol(item.risk)}</span>
+                        ${escapeHtml(item.risk)}
+                      </span>
                     </div>
                     <span class="card-index">#${itemIndex + 1}</span>
                   </div>
@@ -1576,6 +1834,8 @@
           </section>
         `;
       }).join("");
+
+      setupScrollReveal();
     }
 
     function announce(message) {
@@ -1603,13 +1863,13 @@
         }
 
         button.textContent = "Copied";
-        button.classList.add("copied");
+        button.classList.add("copied", "copy-pop");
         button.classList.remove("error");
         button.setAttribute("aria-label", "Command copied to clipboard");
         announce("Command copied to clipboard.");
       } catch (error) {
         button.textContent = "Copy failed";
-        button.classList.add("error");
+        button.classList.add("error", "copy-pop");
         button.classList.remove("copied");
         button.setAttribute("aria-label", "Copy failed. Try selecting and copying manually.");
         announce("Copy failed. Try selecting and copying manually.");
@@ -1617,10 +1877,177 @@
 
       setTimeout(() => {
         button.textContent = originalLabel;
-        button.classList.remove("copied", "error");
+        button.classList.remove("copied", "error", "copy-pop");
         button.disabled = false;
         button.setAttribute("aria-label", originalAria);
       }, 1400);
+    }
+
+    function animateStats() {
+      if (statsAnimated) return;
+      const statValues = Array.from(document.querySelectorAll(".stats strong[data-count-to]"));
+      if (!statValues.length) return;
+
+      if (motionReduced()) {
+        statValues.forEach(el => {
+          el.textContent = el.dataset.countTo;
+        });
+        statsAnimated = true;
+        return;
+      }
+
+      const start = performance.now();
+      const duration = 900;
+
+      function step(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+
+        statValues.forEach(el => {
+          const target = Number(el.dataset.countTo || 0);
+          el.textContent = String(Math.round(target * eased));
+        });
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          statsAnimated = true;
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    function startHeroTyping() {
+      if (!heroTypingLine) return;
+
+      const commands = [
+        "git status",
+        "git switch -c feature/improve-guide",
+        "git add . && git commit -m \"Improve docs\"",
+        "git push origin main",
+        "git log --oneline --graph"
+      ];
+
+      if (motionReduced()) {
+        heroTypingLine.textContent = commands[0];
+        return;
+      }
+
+      let lineIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+
+      function tick() {
+        const current = commands[lineIndex];
+        charIndex += isDeleting ? -1 : 1;
+        heroTypingLine.textContent = current.slice(0, charIndex);
+
+        if (!isDeleting && charIndex >= current.length) {
+          isDeleting = true;
+          setTimeout(tick, 1100);
+          return;
+        }
+
+        if (isDeleting && charIndex <= 0) {
+          isDeleting = false;
+          lineIndex = (lineIndex + 1) % commands.length;
+          setTimeout(tick, 260);
+          return;
+        }
+
+        const speed = isDeleting ? 26 : 52;
+        setTimeout(tick, speed);
+      }
+
+      tick();
+    }
+
+    function setupScrollReveal() {
+      const revealItems = Array.from(document.querySelectorAll([
+        ".reveal-block",
+        ".hero",
+        ".sidebar",
+        ".footer-note",
+        ".reveal-section",
+        ".reveal-card",
+        ".feature-card",
+        ".workflow-step",
+        ".faq-item",
+        ".highlight-card",
+        ".step-card"
+      ].join(",")));
+
+      if (!revealItems.length) return;
+
+      if (revealObserver) {
+        revealObserver.disconnect();
+      }
+
+      if (motionReduced() || !("IntersectionObserver" in window)) {
+        revealItems.forEach(item => item.classList.add("is-visible"));
+        return;
+      }
+
+      revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
+
+      revealItems.forEach((item, index) => {
+        item.style.setProperty("--reveal-delay", `${Math.min((index % 8) * 55, 275)}ms`);
+        revealObserver.observe(item);
+      });
+    }
+
+    function setActiveNavLink() {
+      if (!navAnchorLinks.length) return;
+
+      const sections = navAnchorLinks
+        .map(link => {
+          const id = link.getAttribute("href").replace("#", "");
+          const el = document.getElementById(id);
+          return { link, el };
+        })
+        .filter(item => item.el);
+
+      const marker = window.scrollY + 130;
+      let activeId = sections[0] ? sections[0].el.id : "";
+
+      sections.forEach(({ el }) => {
+        if (el.offsetTop <= marker) {
+          activeId = el.id;
+        }
+      });
+
+      navAnchorLinks.forEach(link => {
+        const targetId = link.getAttribute("href").replace("#", "");
+        link.classList.toggle("active", targetId === activeId);
+      });
+    }
+
+    function updateScrollUI() {
+      const scrollTop = window.scrollY;
+      backToTopBtn.classList.toggle("visible", scrollTop > 520);
+
+      const maxScrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = maxScrollable > 0 ? Math.min(scrollTop / maxScrollable, 1) : 0;
+      scrollProgressBar.style.transform = `scaleX(${progress})`;
+
+      setActiveNavLink();
+    }
+
+    function requestScrollUIUpdate() {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        updateScrollUI();
+        scrollTicking = false;
+      });
     }
 
     function refresh() {
@@ -1629,15 +2056,17 @@
       renderGuide(filteredSections, searchInput.value);
     }
 
-    function updateBackToTop() {
-      backToTopBtn.classList.toggle("visible", window.scrollY > 480);
-    }
-
     function clearAllFilters() {
       if (!activeFilters.size) return;
       activeFilters.clear();
       refresh();
       announce("Filters cleared.");
+    }
+
+    function setNavOpen(isOpen) {
+      if (!navToggleBtn || !navMenu) return;
+      navToggleBtn.setAttribute("aria-expanded", String(isOpen));
+      navMenu.classList.toggle("open", isOpen);
     }
 
     document.addEventListener("click", event => {
@@ -1678,6 +2107,10 @@
         refresh();
         searchInput.focus();
       }
+
+      if (navMenu?.classList.contains("open") && !event.target.closest(".top-nav")) {
+        setNavOpen(false);
+      }
     });
 
     searchInput.addEventListener("input", refresh);
@@ -1714,9 +2147,26 @@
       });
     });
 
-    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    if (navToggleBtn && navMenu) {
+      navToggleBtn.addEventListener("click", () => {
+        const isExpanded = navToggleBtn.getAttribute("aria-expanded") === "true";
+        setNavOpen(!isExpanded);
+      });
+
+      navAnchorLinks.forEach(link => {
+        link.addEventListener("click", () => setNavOpen(false));
+      });
+    }
+
+    window.addEventListener("scroll", requestScrollUIUpdate, { passive: true });
+    window.addEventListener("resize", requestScrollUIUpdate);
 
     document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && navToggleBtn?.getAttribute("aria-expanded") === "true") {
+        setNavOpen(false);
+        navToggleBtn.focus();
+      }
+
       if (event.key === "/" && document.activeElement !== searchInput) {
         const activeEl = document.activeElement;
         const isTypingTarget = activeEl && (
@@ -1740,8 +2190,11 @@
     });
 
     renderStats();
+    animateStats();
+    startHeroTyping();
     refresh();
-    updateBackToTop();
+    setupScrollReveal();
+    requestScrollUIUpdate();
   </script>
 </body>
 </html>

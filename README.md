@@ -1,27 +1,55 @@
 # Git Commands Reference Guide
 
-A modern, searchable reference website for Git commands, built as a simple static project.
+A premium, animated, static website for learning and using Git commands faster.
 
-This guide is designed to be practical and beginner-friendly, with command descriptions, examples, risk labels, copy buttons, and category-based organization.
+The site combines a modern landing page experience with a full searchable command reference, while staying lightweight and dependency-free.
 
-## Features
+## Highlights
 
-- Search commands by keyword, description, example, risk, or category
-- Quick filters for `Beginner`, `Intermediate`, `Advanced`, `Safe`, `Caution`, and `Destructive`
-- Light and dark theme toggle
-- Collapsible sections with category navigation
-- Copy-to-clipboard buttons for commands
-- Responsive layout for desktop and mobile
-- Print-friendly styles
-- Works fully offline
+- Animated homepage with hero, feature blocks, workflow preview, and FAQ
+- Sticky top navigation with mobile menu and active section highlighting
+- Searchable command reference with category rendering from built-in guide data
+- Quick filters: `Beginner`, `Intermediate`, `Advanced`, `Safe`, `Caution`, `Destructive`
+- Risk-aware command cards with copy buttons and feedback states
+- Light and dark themes
+- Scroll progress indicator, scroll reveal effects, and smooth micro-interactions
+- Print-friendly command output
+- Works offline with no build step
 
-## Screenshots
+## Website Sections
 
-Screenshot placeholders:
+- Home
+- Features
+- How It Works
+- Workflow Preview
+- Commands
+- FAQ
+- Footer
 
-- `docs/screenshots/home-light.png`
-- `docs/screenshots/home-dark.png`
-- `docs/screenshots/filters-search.png`
+## Command Reference Experience
+
+Inside the Commands section, the guide includes:
+
+- Search input with keyboard shortcut support
+- Filter chips and clear-filter actions
+- Result count and active context summary
+- Category table of contents
+- Collapsible category sections
+- Copy-to-clipboard buttons with accessible announcements
+- Empty-state recovery action
+
+## Keyboard Shortcuts
+
+- `/` focuses search
+- `Esc` clears search (when search is focused)
+
+## Accessibility and Motion
+
+- Visible focus states for keyboard users
+- ARIA labels and live regions for key interactions
+- Reduced-motion support via `prefers-reduced-motion`
+  - Non-essential animations are disabled or greatly reduced
+  - Reveal effects render immediately for motion-sensitive users
 
 ## Tech Stack
 
@@ -29,41 +57,28 @@ Screenshot placeholders:
 - CSS3
 - Vanilla JavaScript
 
-No frameworks, no build tools, and no external dependencies.
+No frameworks, no npm packages, no external runtime dependencies.
 
-## How To Run Locally
+## Run Locally
 
 1. Clone or download this repository.
 2. Open the project folder.
-3. Double-click `index.html` or open it in your browser.
+3. Open `index.html` in your browser.
 
-That is all. There is no install step and no build step.
-
-## How To Use The Guide
-
-1. Browse categories from the table of contents in the sidebar.
-2. Use the search bar to find commands quickly.
-3. Apply quick filters to narrow results by difficulty and risk.
-4. Copy command snippets with the `Copy` button.
-5. Use collapse controls if you want a cleaner view while scanning sections.
-
-## Keyboard Shortcuts
-
-- `/` focuses the search input
-- `Esc` clears search when search is focused
+No install or build command is required.
 
 ## Project Structure
 
 ```text
 .
-|-- index.html       # Main page markup + guide data + app logic
-|-- styles.css       # Visual design, responsive rules, print styles
-|-- robots.txt       # Search crawler allow rules
-|-- sitemap.xml      # Sitemap for search engines
-|-- .github/workflows/deploy-pages.yml  # GitHub Pages deployment workflow
-|-- README.md        # Project overview and usage documentation
-|-- CONTRIBUTING.md  # Contribution guide
-`-- LICENSE          # MIT license
+|-- index.html                            # Main page + guide data + JavaScript behavior
+|-- styles.css                            # Visual system, animations, responsiveness, print styles
+|-- robots.txt                            # Search crawler rules
+|-- sitemap.xml                           # Sitemap for indexing
+|-- .github/workflows/deploy-pages.yml    # GitHub Pages deployment workflow
+|-- README.md                             # Project documentation
+|-- CONTRIBUTING.md                       # Contribution guide
+`-- LICENSE                               # MIT license
 ```
 
 ## Deploy Online with GitHub Pages
@@ -74,37 +89,37 @@ Expected public URL:
 
 Enable deployment:
 
-1. Go to your repository **Settings**.
+1. Go to repository **Settings**.
 2. Open **Pages**.
 3. Under **Build and deployment**, choose **GitHub Actions**.
 4. Push to `main`.
 5. Wait for the `Deploy to GitHub Pages` workflow to finish.
 
-SEO and discoverability files/config added:
+SEO/discoverability included:
 
+- SEO meta tags in `index.html`
+- Open Graph and Twitter/X tags
+- JSON-LD structured data
 - `robots.txt`
 - `sitemap.xml`
-- SEO meta tags in `index.html`
-- Open Graph and Twitter/X sharing tags in `index.html`
-- JSON-LD structured data in `index.html`
 
-Search engine indexing note:
+Search indexing note:
 
-- After publishing, the site may take some time to appear in Google/Bing and other search results.
+- After publishing, the site may take time to appear in search results.
 
 Asset TODO notes:
 
-- Favicon files are not included yet; add favicon assets and update the TODO block in `index.html`.
-- A social preview image (`social-preview.png`) is not included yet; add it to improve share cards.
+- Add favicon assets and replace the favicon TODO comment in `index.html`.
+- Add `social-preview.png` at the repository root for better social card previews.
 
 ## Contributing
 
-Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
+Licensed under MIT. See [LICENSE](LICENSE).
 
 ## Offline-First Note
 
-This website is intentionally built as a simple offline HTML/CSS/JavaScript project with no build step and no external dependencies.
+This website is intentionally built as a static, offline-friendly project with no build step.

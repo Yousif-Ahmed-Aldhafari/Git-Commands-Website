@@ -248,7 +248,7 @@ button {
 .nav-theme-toggle {
   margin: 0;
   padding: 4px;
-  width: 170px;
+  width: 114px;
 }
 
 .landing-home,
@@ -608,10 +608,21 @@ button {
   border-radius: 10px;
   background: transparent;
   color: var(--muted);
-  padding: 8px 10px;
+  padding: 8px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
   cursor: pointer;
   font-weight: 760;
   transition: all 0.2s ease;
+}
+
+.theme-icon {
+  width: 18px;
+  height: 18px;
+  display: block;
 }
 
 .theme-btn:hover {
